@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Barbarian class guide for D&D 5e PHB 2024. Hit Points, class features, subclasses, and character building tips.">
+  <title>Barbarian — CharacterBuildDnDTools</title>
+  <link rel="stylesheet" href="/src/css/style.css">
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <!-- Sidebar (loaded dynamically) -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="main-content-inner">
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../index.html">Home</a>
+          <span class="breadcrumb-separator">›</span>
+          <a href="../../index.html#classes-section">Classes</a>
+          <span class="breadcrumb-separator">›</span>
+          <span>Barbarian</span>
+        </nav>
+
+        <!-- Page Header -->
+        <header class="page-header">
+          <span class="page-header-icon">🪓</span>
+          <h1>Barbarian</h1>
+          <p class="page-header-subtitle">
+            A fierce warrior of primitive background who can enter a battle rage
+          </p>
+        </header>
+
+        <!-- Class Overview -->
+        <section class="content-section">
+          <h2>Class Overview</h2>
+          <p>
+            Barbarians are defined by their rage — a ferocious and primal force that 
+            fuels their combat abilities. For some, their rage springs from a communion 
+            with fierce animal spirits. Others draw from a roiling reservoir of anger at 
+            a world full of pain. For every barbarian, rage is a power that fuels not 
+            just a battle frenzy but also uncanny reflexes, resilience, and feats of 
+            strength.
+          </p>
+          <p>
+            In the 2024 PHB revision, Barbarians have received updates to their Rage 
+            mechanics and several quality-of-life improvements to their core features, 
+            making them even more formidable on the battlefield.
+          </p>
+        </section>
+
+        <!-- Stat Block -->
+        <section class="content-section">
+          <h2>Class Basics</h2>
+          <div class="stat-block">
+            <div class="stat-block-title">Core Statistics</div>
+            <div class="stat-row">
+              <span class="stat-label">Hit Die</span>
+              <span class="stat-value">1d12 per Barbarian level</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Hit Points at 1st Level</span>
+              <span class="stat-value">12 + Constitution modifier</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Hit Points at Higher Levels</span>
+              <span class="stat-value">1d12 (or 7) + Constitution modifier per level after 1st</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Primary Ability</span>
+              <span class="stat-value">Strength</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Saving Throws</span>
+              <span class="stat-value">Strength, Constitution</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Armor Proficiencies</span>
+              <span class="stat-value">Light Armor, Medium Armor, Shields</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Weapon Proficiencies</span>
+              <span class="stat-value">Simple Weapons, Martial Weapons</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Skill Choices (Pick 2)</span>
+              <span class="stat-value">Animal Handling, Athletics, Intimidation, Nature, Perception, Survival</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Class Features -->
+        <section class="content-section">
+          <h2>Class Features</h2>
+          <p>As a Barbarian, you gain the following class features:</p>
+
+          <div class="feature-block">
+            <div class="feature-header">
+              <h3>Rage</h3>
+              <div>
+                <span class="feature-level">Level 1</span>
+                <span class="feature-chevron" style="margin-left: 8px; cursor: pointer;">▸</span>
+              </div>
+            </div>
+            <div class="feature-body">
+              <p>
+                In battle, you fight with primal ferocity. On your turn, you can enter 
+                a rage as a Bonus Action. While raging, you gain the following benefits 
+                if you aren't wearing heavy armor:
+              </p>
+              <ul>
+                <li><strong>Advantage</strong> on Strength checks and Strength saving throws.</li>
+                <li><strong>Rage Damage:</strong> When you make a melee weapon attack using Strength, you gain a bonus to the damage roll that increases as you gain levels (starts at +2).</li>
+                <li><strong>Resistance</strong> to Bludgeoning, Piercing, and Slashing damage.</li>
+              </ul>
+              <p>
+                Your rage lasts for 10 minutes. It ends early if you are knocked unconscious 
+                or if your turn ends and you haven't attacked a hostile creature or taken damage 
+                since your last turn. You can also end your rage on your turn as a Bonus Action.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-block">
+            <div class="feature-header">
+              <h3>Unarmored Defense</h3>
+              <div>
+                <span class="feature-level">Level 1</span>
+                <span class="feature-chevron" style="margin-left: 8px; cursor: pointer;">▸</span>
+              </div>
+            </div>
+            <div class="feature-body">
+              <p>
+                While you are not wearing any armor, your Armor Class equals 
+                <strong>10 + your Dexterity modifier + your Constitution modifier</strong>. 
+                You can use a shield and still gain this benefit.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-block">
+            <div class="feature-header">
+              <h3>Danger Sense</h3>
+              <div>
+                <span class="feature-level">Level 2</span>
+                <span class="feature-chevron" style="margin-left: 8px; cursor: pointer;">▸</span>
+              </div>
+            </div>
+            <div class="feature-body">
+              <p>
+                You gain an uncanny sense of when things nearby aren't as they should be. 
+                You have <strong>Advantage on Dexterity saving throws</strong> against 
+                effects that you can see, such as traps and spells. To gain this benefit, 
+                you can't be Blinded, Deafened, or Incapacitated.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-block">
+            <div class="feature-header">
+              <h3>Reckless Attack</h3>
+              <div>
+                <span class="feature-level">Level 2</span>
+                <span class="feature-chevron" style="margin-left: 8px; cursor: pointer;">▸</span>
+              </div>
+            </div>
+            <div class="feature-body">
+              <p>
+                You can throw aside all concern for defense to attack with fierce 
+                desperation. When you make your first attack on your turn, you can 
+                decide to attack recklessly. Doing so gives you <strong>Advantage 
+                on melee weapon attack rolls</strong> using Strength during this turn, 
+                but attack rolls against you have <strong>Advantage</strong> until 
+                your next turn.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-block">
+            <div class="feature-header">
+              <h3>Primal Knowledge</h3>
+              <div>
+                <span class="feature-level">Level 3</span>
+                <span class="feature-chevron" style="margin-left: 8px; cursor: pointer;">▸</span>
+              </div>
+            </div>
+            <div class="feature-body">
+              <p>
+                You gain proficiency in one skill of your choice from the Barbarian 
+                skill list. Additionally, while raging, you can use your Strength 
+                modifier instead of the normal ability modifier for certain skill checks.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-block">
+            <div class="feature-header">
+              <h3>Extra Attack</h3>
+              <div>
+                <span class="feature-level">Level 5</span>
+                <span class="feature-chevron" style="margin-left: 8px; cursor: pointer;">▸</span>
+              </div>
+            </div>
+            <div class="feature-body">
+              <p>
+                You can attack <strong>twice</strong>, instead of once, whenever you 
+                take the Attack action on your turn.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-block">
+            <div class="feature-header">
+              <h3>Brutal Strike</h3>
+              <div>
+                <span class="feature-level">Level 9</span>
+                <span class="feature-chevron" style="margin-left: 8px; cursor: pointer;">▸</span>
+              </div>
+            </div>
+            <div class="feature-body">
+              <p>
+                When you use Reckless Attack, you can forgo Advantage on the next 
+                attack roll to instead make that attack a Brutal Strike. If that 
+                attack hits, the target takes an extra <strong>1d10</strong> damage 
+                and must succeed on a Strength saving throw or be knocked Prone or 
+                pushed 15 feet (your choice).
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-block">
+            <div class="feature-header">
+              <h3>Relentless Rage</h3>
+              <div>
+                <span class="feature-level">Level 11</span>
+                <span class="feature-chevron" style="margin-left: 8px; cursor: pointer;">▸</span>
+              </div>
+            </div>
+            <div class="feature-body">
+              <p>
+                Your rage can keep you fighting despite grievous wounds. If you drop 
+                to 0 hit points while you're raging and don't die outright, you can 
+                make a <strong>DC 10 Constitution saving throw</strong>. If you 
+                succeed, you drop to 1 hit point instead. Each time you use this 
+                feature after the first, the DC increases by 5. The DC resets to 10 
+                after a Short or Long Rest.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-block">
+            <div class="feature-header">
+              <h3>Primal Champion</h3>
+              <div>
+                <span class="feature-level">Level 20</span>
+                <span class="feature-chevron" style="margin-left: 8px; cursor: pointer;">▸</span>
+              </div>
+            </div>
+            <div class="feature-body">
+              <p>
+                You embody the power of the wilds. Your <strong>Strength and Constitution 
+                scores each increase by 4</strong>. Your maximum for those scores is now 
+                <strong>24</strong>.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Subclasses -->
+        <section class="content-section">
+          <h2>Subclasses</h2>
+          <p>At 3rd level, you choose a Primal Path that shapes the nature of your rage:</p>
+          
+          <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+            <div class="card">
+              <span class="card-icon">🐻</span>
+              <h3 class="card-title">Path of the Berserker</h3>
+              <p class="card-description">Channel pure, untrammeled fury to devastate your foes in a mindless rage.</p>
+            </div>
+            <div class="card">
+              <span class="card-icon">🐺</span>
+              <h3 class="card-title">Path of the Totem Warrior</h3>
+              <p class="card-description">Draw upon the spiritual power of totem animals to enhance your rage.</p>
+            </div>
+            <div class="card">
+              <span class="card-icon">🌊</span>
+              <h3 class="card-title">Path of the World Tree</h3>
+              <p class="card-description">Tap into the cosmic World Tree to protect allies and channel its power.</p>
+            </div>
+            <div class="card">
+              <span class="card-icon">⚡</span>
+              <h3 class="card-title">Path of Wild Heart</h3>
+              <p class="card-description">Embrace the untamed fury of nature, gaining bestial powers in combat.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script type="module" src="/src/js/main.js"></script>
+
+</body>
+</html>

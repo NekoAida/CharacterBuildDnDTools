@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="CharacterBuildDnDTools — A comprehensive D&D 5e PHB 2024 character building rulebook. Browse classes, species, backgrounds, feats, and weapon masteries.">
+  <meta name="keywords" content="D&D, DnD, 5e, PHB 2024, character build, classes, rulebook">
+  <title>CharacterBuildDnDTools — D&D 5e Rulebook</title>
+  <link rel="stylesheet" href="/src/css/style.css">
+  <link rel="icon" type="image/x-icon" href="/public/images/favicon.ico">
+</head>
+
+<body>
+
+  <div class="app-layout">
+
+    <!-- Sidebar (loaded dynamically from shared component) -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="main-content-inner">
+
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+          <h1 class="hero-title">CharacterBuild<br>DnD Tools</h1>
+          <p class="hero-subtitle">
+            Your comprehensive guide to building characters in D&D 5th Edition (PHB 2024).
+            Explore classes, species, backgrounds, feats, and weapon masteries.
+          </p>
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            No Multiclass&ensp;•&ensp;No 3rd Party&ensp;•&ensp;PHB 2024
+          </div>
+        </section>
+
+        <!-- Classes Section -->
+        <section class="content-section" id="classes-section">
+          <div class="section-heading">
+            <span class="section-heading-icon">⚔️</span>
+            <h2>Classes</h2>
+            <span class="section-heading-line"></span>
+          </div>
+
+          <div class="card-grid" id="classes-grid">
+
+            <a href="rules/classes/barbarian.html" class="card" id="card-barbarian">
+              <span class="card-icon">🪓</span>
+              <h3 class="card-title">Barbarian</h3>
+              <p class="card-description">A fierce warrior who channels primal rage to devastate foes in battle.</p>
+              <span class="card-arrow">Explore class →</span>
+            </a>
+
+            <a href="rules/classes/bard.html" class="card" id="card-bard">
+              <span class="card-icon">🎵</span>
+              <h3 class="card-title">Bard</h3>
+              <p class="card-description">A versatile performer whose music weaves magic to inspire and deceive.</p>
+              <span class="card-arrow">Explore class →</span>
+            </a>
+
+            <a href="rules/classes/cleric.html" class="card" id="card-cleric">
+              <span class="card-icon">✝️</span>
+              <h3 class="card-title">Cleric</h3>
+              <p class="card-description">A divine spellcaster who channels the power of their deity to heal and
+                protect.</p>
+              <span class="card-arrow">Explore class →</span>
+            </a>
+
+            <a href="rules/classes/druid.html" class="card" id="card-druid">
+              <span class="card-icon">🌿</span>
+              <h3 class="card-title">Druid</h3>
+              <p class="card-description">A nature priest who commands the elements and can transform into beasts.</p>
+              <span class="card-arrow">Explore class →</span>
+            </a>
+
+            <a href="rules/classes/fighter.html" class="card" id="card-fighter">
+              <span class="card-icon">🗡️</span>
+              <h3 class="card-title">Fighter</h3>
+              <p class="card-description">A master of martial combat with unmatched weapon expertise and tactics.</p>
+              <span class="card-arrow">Explore class →</span>
+            </a>
+
+            <a href="rules/classes/monk.html" class="card" id="card-monk">
+              <span class="card-icon">👊</span>
+              <h3 class="card-title">Monk</h3>
+              <p class="card-description">A disciplined warrior who harnesses ki energy for supernatural speed and
+                strikes.</p>
+              <span class="card-arrow">Explore class →</span>
+            </a>
+
+            <a href="rules/classes/paladin.html" class="card" id="card-paladin">
+              <span class="card-icon">🛡️</span>
+              <h3 class="card-title">Paladin</h3>
+              <p class="card-description">A holy knight bound by an oath, wielding divine magic and martial prowess.</p>
+              <span class="card-arrow">Explore class →</span>
+            </a>
+
+            <a href="rules/classes/ranger.html" class="card" id="card-ranger">
+              <span class="card-icon">🏹</span>
+              <h3 class="card-title">Ranger</h3>
+              <p class="card-description">A wilderness warrior who combines martial skill with nature magic.</p>
+              <span class="card-arrow">Explore class →</span>
+            </a>
+
+            <a href="rules/classes/rogue.html" class="card" id="card-rogue">
+              <span class="card-icon">🗝️</span>
+              <h3 class="card-title">Rogue</h3>
+              <p class="card-description">A cunning trickster who uses stealth and precision to exploit enemy
+                weaknesses.</p>
+              <span class="card-arrow">Explore class →</span>
+            </a>
+
+            <a href="rules/classes/sorcerer.html" class="card" id="card-sorcerer">
+              <span class="card-icon">✨</span>
+              <h3 class="card-title">Sorcerer</h3>
+              <p class="card-description">An innate spellcaster whose raw magical power flows from within.</p>
+              <span class="card-arrow">Explore class →</span>
+            </a>
+
+            <a href="rules/classes/warlock.html" class="card" id="card-warlock">
+              <span class="card-icon">🔮</span>
+              <h3 class="card-title">Warlock</h3>
+              <p class="card-description">A wielder of eldritch power granted by an otherworldly patron.</p>
+              <span class="card-arrow">Explore class →</span>
+            </a>
+
+            <a href="rules/classes/wizard.html" class="card" id="card-wizard">
+              <span class="card-icon">📖</span>
+              <h3 class="card-title">Wizard</h3>
+              <p class="card-description">A scholarly spellcaster who studies arcane knowledge to command vast magic.
+              </p>
+              <span class="card-arrow">Explore class →</span>
+            </a>
+
+          </div>
+        </section>
+
+        <!-- Other Rules Section -->
+        <section class="content-section" id="rules-section">
+          <div class="section-heading">
+            <span class="section-heading-icon">📜</span>
+            <h2>Rules & References</h2>
+            <span class="section-heading-line"></span>
+          </div>
+
+          <div class="card-grid" id="rules-grid">
+
+            <a href="rules/weapon-masteries.html" class="card card--category" id="card-weapon-masteries">
+              <span class="card-icon">⚔️</span>
+              <h3 class="card-title">Weapon Masteries</h3>
+              <p class="card-description">Master the art of weaponry. Learn about weapon mastery properties and their
+                tactical applications.</p>
+              <span class="card-arrow">View masteries →</span>
+            </a>
+
+            <a href="rules/species.html" class="card card--category" id="card-species">
+              <span class="card-icon">🧝</span>
+              <h3 class="card-title">Species</h3>
+              <p class="card-description">Explore the diverse species of the realms, from Elves and Dwarves to Tieflings
+                and Dragonborn.</p>
+              <span class="card-arrow">View species →</span>
+            </a>
+
+            <a href="rules/backgrounds.html" class="card card--category" id="card-backgrounds">
+              <span class="card-icon">📜</span>
+              <h3 class="card-title">Backgrounds</h3>
+              <p class="card-description">Define your character's origins and history. Each background provides skills
+                and a unique feat.</p>
+              <span class="card-arrow">View backgrounds →</span>
+            </a>
+
+            <a href="rules/feats.html" class="card card--category" id="card-feats">
+              <span class="card-icon">⭐</span>
+              <h3 class="card-title">Feats</h3>
+              <p class="card-description">Special abilities that give your character unique talents beyond their class
+                features.</p>
+              <span class="card-arrow">View feats →</span>
+            </a>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script type="module" src="/src/js/main.js"></script>
+
+</body>
+
+</html>
