@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Character Builder - D&D Tools</title>
+    <link rel="stylesheet" href="/src/css/style.css" />
+    <link rel="stylesheet" href="/src/css/character-sheet.css" />
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <h2>D&D 5.5e Tools</h2>
+            <p class="sidebar-note">No Multiclass, No 3rd Party</p>
+            <nav>
+                <a href="./index.html">🏠 หน้าแรก</a>
+                <a href="./character-builder.html" class="active">📝 สร้างตัวละคร</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="sheet-container">
+
+                <header class="sheet-header">
+                    <div class="header-field name-field">
+                        <label>Character Name</label>
+                        <input type="text" placeholder="ชื่อตัวละคร..." />
+                    </div>
+                    <div class="header-details">
+                        <div class="header-field"><label>Class</label><input type="text" /></div>
+                        <div class="header-field"><label>Level</label><input type="number" value="1" min="1" max="20" />
+                        </div>
+                        <div class="header-field"><label>Background</label><input type="text" /></div>
+                        <div class="header-field"><label>Species</label><input type="text" /></div>
+                        <div class="header-field"><label>Alignment</label><input type="text" /></div>
+                    </div>
+                </header>
+
+                <div class="point-buy-banner">
+                    <h3>Point Buy System (27 Points)</h3>
+                    <p>แต้มที่เหลือ: <span id="points-remaining" class="points-badge">27</span></p>
+                </div>
+
+                <div class="sheet-grid">
+
+                    <section class="abilities-section" id="abilities-container">
+                    </section>
+
+                    <section class="combat-section">
+                        <div class="combat-stats">
+                            <div class="combat-box">
+                                <span class="box-label">Armor Class</span>
+                                <span class="box-value" id="display-ac">10</span>
+                            </div>
+                            <div class="combat-box">
+                                <span class="box-label">Initiative</span>
+                                <span class="box-value" id="display-init">+0</span>
+                            </div>
+                            <div class="combat-box">
+                                <span class="box-label">Speed</span>
+                                <span class="box-value">30 ft.</span>
+                            </div>
+                        </div>
+
+                        <div class="skills-box">
+                            <h3>Skills (รอการพัฒนาต่อ)</h3>
+                            <p style="color: #64748b; font-size: 0.9rem;">คุณสามารถนำค่า Modifier
+                                ที่คำนวณจากฝั่งซ้ายมาเชื่อมกับหน้านี้ได้ในอนาคต</p>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="/src/js/character-builder.js"></script>
+</body>
+
+</html>
