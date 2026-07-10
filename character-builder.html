@@ -2,81 +2,161 @@
 <html lang="th">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Character Builder - D&D Tools</title>
-    <link rel="stylesheet" href="/src/css/style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathbuilder 2e Inspired Sheet</title>
     <link rel="stylesheet" href="/src/css/character-sheet.css" />
 </head>
 
-<body>
-    <div class="app-container">
-        <aside class="sidebar">
-            <h2>D&D 5.5e Tools</h2>
-            <p class="sidebar-note">No Multiclass, No 3rd Party</p>
-            <nav>
-                <a href="./index.html">🏠 หน้าแรก</a>
-                <a href="./character-builder.html" class="active">📝 สร้างตัวละคร</a>
-            </nav>
-        </aside>
-
-        <main class="main-content">
-            <div class="sheet-container">
-
-                <header class="sheet-header">
-                    <div class="header-field name-field">
-                        <label>Character Name</label>
-                        <input type="text" placeholder="ชื่อตัวละคร..." />
-                    </div>
-                    <div class="header-details">
-                        <div class="header-field"><label>Class</label><input type="text" /></div>
-                        <div class="header-field"><label>Level</label><input type="number" value="1" min="1" max="20" />
-                        </div>
-                        <div class="header-field"><label>Background</label><input type="text" /></div>
-                        <div class="header-field"><label>Species</label><input type="text" /></div>
-                        <div class="header-field"><label>Alignment</label><input type="text" /></div>
-                    </div>
-                </header>
-
-                <div class="point-buy-banner">
-                    <h3>Point Buy System (27 Points)</h3>
-                    <p>แต้มที่เหลือ: <span id="points-remaining" class="points-badge">27</span></p>
+<body class="app-container">
+    <div class="sheet-container">
+        <!-- Header -->
+        <div class="sheet-header">
+            <div class="header-details">
+                <div class="header-field">
+                    <label>Character Name</label>
+                    <input type="text" value="Valeros" placeholder="Enter name">
                 </div>
-
-                <div class="sheet-grid">
-
-                    <section class="abilities-section" id="abilities-container">
-                    </section>
-
-                    <section class="combat-section">
-                        <div class="combat-stats">
-                            <div class="combat-box">
-                                <span class="box-label">Armor Class</span>
-                                <span class="box-value" id="display-ac">10</span>
-                            </div>
-                            <div class="combat-box">
-                                <span class="box-label">Initiative</span>
-                                <span class="box-value" id="display-init">+0</span>
-                            </div>
-                            <div class="combat-box">
-                                <span class="box-label">Speed</span>
-                                <span class="box-value">30 ft.</span>
-                            </div>
-                        </div>
-
-                        <div class="skills-box">
-                            <h3>Skills (รอการพัฒนาต่อ)</h3>
-                            <p style="color: #64748b; font-size: 0.9rem;">คุณสามารถนำค่า Modifier
-                                ที่คำนวณจากฝั่งซ้ายมาเชื่อมกับหน้านี้ได้ในอนาคต</p>
-                        </div>
-                    </section>
-
+                <div class="header-field">
+                    <label>Class & Level</label>
+                    <input type="text" value="Fighter 1" placeholder="Class Level">
+                </div>
+                <div class="header-field">
+                    <label>Ancestry & Heritage</label>
+                    <input type="text" value="Human" placeholder="Ancestry">
+                </div>
+                <div class="header-field">
+                    <label>Background</label>
+                    <input type="text" value="Farmhand" placeholder="Background">
                 </div>
             </div>
-        </main>
-    </div>
+        </div>
 
-    <script type="module" src="/src/js/character-builder.js"></script>
+        <!-- Point Buy Banner -->
+        <div class="point-buy-banner">
+            <h3>Ability Boosts / Flaws</h3>
+            <div class="points-badge">Remaining: 0</div>
+        </div>
+
+        <!-- Sheet Grid -->
+        <div class="sheet-grid">
+            <!-- Left Column: Abilities -->
+            <div class="abilities-section">
+                <!-- STR -->
+                <div class="stat-box">
+                    <div class="stat-name">STR</div>
+                    <div class="stat-modifier">+4</div>
+                    <div class="stat-controls">
+                        <button class="btn-stat">-</button>
+                        <span class="stat-score">18</span>
+                        <button class="btn-stat">+</button>
+                    </div>
+                </div>
+                <!-- DEX -->
+                <div class="stat-box">
+                    <div class="stat-name">DEX</div>
+                    <div class="stat-modifier">+2</div>
+                    <div class="stat-controls">
+                        <button class="btn-stat">-</button>
+                        <span class="stat-score">14</span>
+                        <button class="btn-stat">+</button>
+                    </div>
+                </div>
+                <!-- CON -->
+                <div class="stat-box">
+                    <div class="stat-name">CON</div>
+                    <div class="stat-modifier">+2</div>
+                    <div class="stat-controls">
+                        <button class="btn-stat">-</button>
+                        <span class="stat-score">14</span>
+                        <button class="btn-stat">+</button>
+                    </div>
+                </div>
+                <!-- INT -->
+                <div class="stat-box">
+                    <div class="stat-name">INT</div>
+                    <div class="stat-modifier">+0</div>
+                    <div class="stat-controls">
+                        <button class="btn-stat">-</button>
+                        <span class="stat-score">10</span>
+                        <button class="btn-stat">+</button>
+                    </div>
+                </div>
+                <!-- WIS -->
+                <div class="stat-box">
+                    <div class="stat-name">WIS</div>
+                    <div class="stat-modifier">+1</div>
+                    <div class="stat-controls">
+                        <button class="btn-stat">-</button>
+                        <span class="stat-score">12</span>
+                        <button class="btn-stat">+</button>
+                    </div>
+                </div>
+                <!-- CHA -->
+                <div class="stat-box">
+                    <div class="stat-name">CHA</div>
+                    <div class="stat-modifier">+0</div>
+                    <div class="stat-controls">
+                        <button class="btn-stat">-</button>
+                        <span class="stat-score">10</span>
+                        <button class="btn-stat">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Combat & Skills -->
+            <div>
+                <!-- Combat Stats -->
+                <div class="combat-stats">
+                    <div class="combat-box">
+                        <div class="box-label">Armor Class</div>
+                        <div class="box-value">18</div>
+                    </div>
+                    <div class="combat-box">
+                        <div class="box-label">Hit Points</div>
+                        <div class="box-value">20</div>
+                    </div>
+                    <div class="combat-box">
+                        <div class="box-label">Speed</div>
+                        <div class="box-value">25 ft.</div>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="skills-box">
+                    <h3>Skills</h3>
+                    <div class="skill-item">
+                        <span>Acrobatics (Dex)</span>
+                        <span class="skill-val">+2</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>Athletics (Str)</span>
+                        <span class="skill-val">+7</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>Intimidation (Cha)</span>
+                        <span class="skill-val">+3</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>Medicine (Wis)</span>
+                        <span class="skill-val">+1</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>Perception (Wis)</span>
+                        <span class="skill-val">+4</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>Stealth (Dex)</span>
+                        <span class="skill-val">+2</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>Survival (Wis)</span>
+                        <span class="skill-val">+4</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 
 </html>
