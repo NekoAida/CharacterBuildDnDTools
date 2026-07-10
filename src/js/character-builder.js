@@ -1,89 +1,543 @@
-// 1. Data & State Management (เก็บข้อมูลหลักไว้ที่นี่ที่เดียว)
+// 1. Data & State Management
 const pointCostTable = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
 const maxPoints = 27;
 const statsList = ["str", "dex", "con", "int", "wis", "cha"];
 
-// State ปัจจุบันของตัวละคร
+const allSkills = [
+    { id: "acrobatics", name: "Acrobatics", stat: "dex" },
+    { id: "animal_handling", name: "Animal Handling", stat: "wis" },
+    { id: "arcana", name: "Arcana", stat: "int" },
+    { id: "athletics", name: "Athletics", stat: "str" },
+    { id: "deception", name: "Deception", stat: "cha" },
+    { id: "history", name: "History", stat: "int" },
+    { id: "insight", name: "Insight", stat: "wis" },
+    { id: "intimidation", name: "Intimidation", stat: "cha" },
+    { id: "investigation", name: "Investigation", stat: "int" },
+    { id: "medicine", name: "Medicine", stat: "wis" },
+    { id: "nature", name: "Nature", stat: "int" },
+    { id: "perception", name: "Perception", stat: "wis" },
+    { id: "performance", name: "Performance", stat: "cha" },
+    { id: "persuasion", name: "Persuasion", stat: "cha" },
+    { id: "religion", name: "Religion", stat: "int" },
+    { id: "sleight_of_hand", name: "Sleight of Hand", stat: "dex" },
+    { id: "stealth", name: "Stealth", stat: "dex" },
+    { id: "survival", name: "Survival", stat: "wis" }
+];
+
 let characterData = {
     pointsSpent: 0,
-    stats: {
-        str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8
+    level: 1,
+    stats: { str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 },
+    baseStats: { str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 }, // For ASI increment tracking
+    asiPoints: 0,
+    proficiencies: { saves: [], skills: [] },
+
+    // Track previous dropdown states to know when they change
+    prev: { class: "", bg: "", race: "", level: 1 },
+
+    // User Choices
+    selections: {
+        classEquip: null, // "A" or "B"
+        bgEquip: null,
+        skillChoices: [], // Array of chosen skill IDs
+        asi: {} // e.g. { "4": "stat", "8": "feat_alert" }
     }
 };
 
-// 2. Logic Functions
-// คำนวณ Modifier (เช่น 14 = +2)
+// 2. Tab Navigation
+window.switchTab = (tabId, btnElement) => {
+    document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.sidebar-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(`tab-${tabId}`).classList.add('active');
+    if (btnElement) btnElement.classList.add('active');
+};
+
+// 3. Logic Functions
 const getModifier = (score) => Math.floor((score - 10) / 2);
-
-// ฟังก์ชันสำหรับจัดรูปแบบให้มีเครื่องหมาย + นำหน้าถ้าเป็นค่าบวก
 const formatModifier = (mod) => (mod >= 0 ? `+${mod}` : `${mod}`);
+const getProficiencyBonus = (level) => Math.ceil(level / 4) + 1;
 
-// คำนวณแต้ม Point Buy ทั้งหมดที่ใช้ไป
 const calculateTotalPointsSpent = () => {
     let total = 0;
     for (let stat of statsList) {
-        total += pointCostTable[characterData.stats[stat]];
+        total += pointCostTable[characterData.baseStats[stat]] || 0;
     }
     return total;
 };
 
-// 3. UI Rendering
-// สร้างกล่อง Stat บน HTML อัตโนมัติ (ไม่ต้องเขียน HTML ซ้ำ 6 รอบ)
+// 4. Populate Dropdowns
+const populateDropdowns = () => {
+    const data = window.dndData;
+    if (!data) return;
+
+    const raceSel = document.getElementById("char-race");
+    raceSel.innerHTML = '<option value="">Select Race</option>';
+    for (const key in data.races) raceSel.innerHTML += `<option value="${key}">${data.races[key].name}</option>`;
+
+    const classSel = document.getElementById("char-class");
+    classSel.innerHTML = '<option value="">Select Class</option>';
+    for (const key in data.classes) classSel.innerHTML += `<option value="${key}">${data.classes[key].name}</option>`;
+
+    const levelSel = document.getElementById("char-level");
+    levelSel.innerHTML = '';
+    for (let i = 1; i <= 20; i++) levelSel.innerHTML += `<option value="${i}">Level ${i}</option>`;
+
+    const bgSel = document.getElementById("char-background");
+    bgSel.innerHTML = '<option value="">Select Background</option>';
+    for (const key in data.backgrounds) bgSel.innerHTML += `<option value="${key}">${data.backgrounds[key].name}</option>`;
+
+    classSel.addEventListener('change', handleStateChanges);
+    bgSel.addEventListener('change', handleStateChanges);
+    raceSel.addEventListener('change', handleStateChanges);
+    levelSel.addEventListener('change', handleStateChanges);
+};
+
+const updateSubclassVisibility = () => {
+    const level = characterData.level;
+    const classKey = document.getElementById("char-class").value;
+    const subclassSel = document.getElementById("char-subclass");
+
+    // Save current subclass value before clearing
+    const currentSubclass = subclassSel.value;
+
+    if (level >= 3 && classKey && window.dndData.classes[classKey]) {
+        subclassSel.style.display = "inline-block";
+        const subclasses = window.dndData.classes[classKey].subclasses;
+        subclassSel.innerHTML = '<option value="">Select Subclass</option>';
+        for (const sub in subclasses) {
+            subclassSel.innerHTML += `<option value="${sub}">${subclasses[sub].name}</option>`;
+        }
+        // Restore value if still valid
+        if (subclasses && subclasses[currentSubclass]) {
+            subclassSel.value = currentSubclass;
+        }
+    } else {
+        subclassSel.style.display = "none";
+        subclassSel.innerHTML = '';
+    }
+    subclassSel.removeEventListener('change', updateUI);
+    subclassSel.addEventListener('change', updateUI);
+};
+
+// State Manager - Handles resets and triggers Modals
+const handleStateChanges = async () => {
+    const classKey = document.getElementById("char-class").value;
+    const bgKey = document.getElementById("char-background").value;
+    const raceKey = document.getElementById("char-race").value;
+    const level = parseInt(document.getElementById("char-level").value, 10);
+    const data = window.dndData;
+
+    characterData.level = level;
+
+    // Check resets
+    if (classKey !== characterData.prev.class) {
+        characterData.selections.classEquip = null;
+        characterData.selections.skillChoices = [];
+    }
+    if (bgKey !== characterData.prev.bg) {
+        characterData.selections.bgEquip = null;
+    }
+
+    characterData.prev = { class: classKey, bg: bgKey, race: raceKey, level: level };
+
+    updateSubclassVisibility();
+
+    // Trigger Modals if needed (await them sequentially)
+    if (classKey && !characterData.selections.classEquip && data.classes[classKey].startingEquipment) {
+        const choice = await openChoiceModal(
+            `Choose Starting Equipment for ${data.classes[classKey].name}`,
+            `Option A: ${data.classes[classKey].startingEquipment.optionA.join(", ")}<br>Option B: ${data.classes[classKey].startingEquipment.optionB}`,
+            [
+                { label: "Choose Option A (Items)", value: "A" },
+                { label: "Choose Option B (Gold)", value: "B" }
+            ]
+        );
+        characterData.selections.classEquip = choice;
+    }
+
+    if (bgKey && !characterData.selections.bgEquip && data.backgrounds[bgKey].startingEquipment) {
+        const choice = await openChoiceModal(
+            `Choose Starting Equipment for ${data.backgrounds[bgKey].name}`,
+            `Option A: ${data.backgrounds[bgKey].startingEquipment.optionA.join(", ")}<br>Option B: ${data.backgrounds[bgKey].startingEquipment.optionB}`,
+            [
+                { label: "Choose Option A (Items)", value: "A" },
+                { label: "Choose Option B (Gold)", value: "B" }
+            ]
+        );
+        characterData.selections.bgEquip = choice;
+    }
+
+    // ASI Check for levels 4, 8, 12, 16, 19
+    const asiLevels = [4, 8, 12, 16, 19];
+    for (let l of asiLevels) {
+        if (level >= l && !characterData.selections.asi[l]) {
+            const choice = await openChoiceModal(
+                `Level ${l} Ability Score Improvement`,
+                `You have reached level ${l}. Choose to either increase your ability scores by 2 points total (added directly on the main sheet) or pick a Feat.`,
+                [
+                    { label: "+2 Ability Score Points", value: "stat" },
+                    { label: "Choose a Feat", value: "feat" }
+                ]
+            );
+            characterData.selections.asi[l] = choice;
+            if (choice === "stat") characterData.asiPoints += 2;
+            if (choice === "feat") {
+                // Simplified feat granting for now
+                characterData.selections.asi[l] = "feat_alert";
+            }
+        }
+        if (level < l && characterData.selections.asi[l]) {
+            // Revoke ASI if level decreased
+            delete characterData.selections.asi[l];
+        }
+    }
+
+    // Recalculate ASI points based on current selections
+    let totalAsiGranted = 0;
+    for (const l in characterData.selections.asi) {
+        if (characterData.selections.asi[l] === "stat") totalAsiGranted += 2;
+    }
+    let pointsSpentOnStats = 0;
+    for (const stat of statsList) {
+        pointsSpentOnStats += (characterData.stats[stat] - characterData.baseStats[stat]);
+    }
+
+    characterData.asiPoints = totalAsiGranted - pointsSpentOnStats;
+
+    if (characterData.asiPoints < 0) {
+        // They lost ASI points they already spent, so reset stats to base
+        for (const stat of statsList) {
+            characterData.stats[stat] = characterData.baseStats[stat];
+        }
+        characterData.asiPoints = totalAsiGranted;
+    }
+
+    updateUI();
+};
+
+const openChoiceModal = (title, contentHTML, optionsArray) => {
+    return new Promise((resolve) => {
+        const dialog = document.getElementById("choice-modal");
+        document.getElementById("modal-title").innerText = title;
+        document.getElementById("modal-content").innerHTML = contentHTML;
+
+        const optsContainer = document.getElementById("modal-options");
+        optsContainer.innerHTML = "";
+
+        optionsArray.forEach(opt => {
+            const btn = document.createElement("button");
+            btn.className = "btn-primary";
+            btn.innerText = opt.label;
+            btn.onclick = () => {
+                dialog.close();
+                resolve(opt.value);
+            };
+            optsContainer.appendChild(btn);
+        });
+
+        dialog.showModal();
+    });
+};
+
+// 5. Data Rendering & Updating
+const updateProficiencies = () => {
+    const data = window.dndData;
+    const classKey = document.getElementById("char-class").value;
+    const bgKey = document.getElementById("char-background").value;
+    const raceKey = document.getElementById("char-race").value;
+
+    let saves = [];
+    let skills = [];
+
+    if (classKey && data.classes[classKey]) saves = saves.concat(data.classes[classKey].savingThrows || []);
+    if (bgKey && data.backgrounds[bgKey]) skills = skills.concat(data.backgrounds[bgKey].grantedSkills || []);
+    if (raceKey && data.races[raceKey]) skills = skills.concat(data.races[raceKey].grantedSkills || []);
+
+    // Add user's chosen skills
+    skills = skills.concat(characterData.selections.skillChoices);
+
+    characterData.proficiencies.saves = [...new Set(saves)];
+    characterData.proficiencies.skills = [...new Set(skills)];
+};
+
+const updateInventoryAndFeatures = () => {
+    const data = window.dndData;
+    const classKey = document.getElementById("char-class").value;
+    const bgKey = document.getElementById("char-background").value;
+    const raceKey = document.getElementById("char-race").value;
+    const subclassKey = document.getElementById("char-subclass")?.value;
+
+    let items = [];
+    let gold = 0;
+    let featuresHtml = "";
+
+    // Parse Class
+    if (classKey && data.classes[classKey]) {
+        const cls = data.classes[classKey];
+        if (characterData.selections.classEquip === "A" && cls.startingEquipment.optionA) {
+            items = items.concat(cls.startingEquipment.optionA);
+        } else if (characterData.selections.classEquip === "B" && cls.startingEquipment.optionB) {
+            gold += parseInt(cls.startingEquipment.optionB) || 0;
+        }
+
+        // Add features up to level
+        featuresHtml += `<div class="panel-header">${cls.name} Features</div>`;
+        cls.features?.forEach(f => {
+            if (f.level <= characterData.level) {
+                featuresHtml += `<div class="list-item" style="display:block;"><strong>${f.name}</strong> (Lvl ${f.level})<br><span style="font-size:0.8rem; color:#aaa;">${f.description || ''}</span></div>`;
+            }
+        });
+
+        if (subclassKey && cls.subclasses[subclassKey]) {
+            featuresHtml += `<div class="panel-header">${cls.subclasses[subclassKey].name} Features</div>`;
+            cls.subclasses[subclassKey].features?.forEach(f => {
+                if (f.level <= characterData.level) {
+                    featuresHtml += `<div class="list-item" style="display:block;"><strong>${f.name}</strong> (Lvl ${f.level})<br><span style="font-size:0.8rem; color:#aaa;">${f.description || ''}</span></div>`;
+                }
+            });
+        }
+    }
+
+    // Parse Background
+    if (bgKey && data.backgrounds[bgKey]) {
+        const bg = data.backgrounds[bgKey];
+        if (characterData.selections.bgEquip === "A" && bg.startingEquipment.optionA) {
+            items = items.concat(bg.startingEquipment.optionA);
+        } else if (characterData.selections.bgEquip === "B" && bg.startingEquipment.optionB) {
+            gold += parseInt(bg.startingEquipment.optionB) || 0;
+        }
+    }
+
+    // Parse Race
+    if (raceKey && data.races[raceKey]) {
+        featuresHtml += `<div class="panel-header">${data.races[raceKey].name} Traits</div>`;
+        data.races[raceKey].traits?.forEach(t => {
+            featuresHtml += `<div class="list-item" style="display:block;"><strong>${t.name}</strong><br><span style="font-size:0.8rem; color:#aaa;">${t.description}</span></div>`;
+        });
+    }
+
+    // Feats from ASI
+    const asiLevels = [4, 8, 12, 16, 19];
+    let featHtml = "";
+    asiLevels.forEach(l => {
+        if (characterData.selections.asi[l] && characterData.selections.asi[l].startsWith("feat_")) {
+            const featKey = characterData.selections.asi[l].replace("feat_", "");
+            if (data.feats && data.feats[featKey]) {
+                featHtml += `<div class="list-item" style="display:block;"><strong>${data.feats[featKey].name}</strong><br><span style="font-size:0.8rem; color:#aaa;">${data.feats[featKey].description}</span></div>`;
+            }
+        }
+    });
+    if (featHtml) featuresHtml += `<div class="panel-header">Feats</div>` + featHtml;
+
+    // Render Inventory
+    document.getElementById("inv-gp").value = gold;
+    const invList = document.getElementById("inventory-list");
+    if (items.length > 0) {
+        invList.innerHTML = items.map(i => `<div class="list-item"><span style="flex-grow:1;">${i}</span></div>`).join('');
+    } else {
+        invList.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 2rem;">No items in inventory.</div>`;
+    }
+
+    // Render Features
+    const featList = document.getElementById("features-list");
+    if (featuresHtml) {
+        featList.innerHTML = featuresHtml;
+    } else {
+        featList.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 2rem;">No features available.</div>`;
+    }
+};
+
 const renderStatBoxes = () => {
     const container = document.getElementById("abilities-container");
-    container.innerHTML = ""; // เคลียร์ของเก่า
+    if (!container) return;
+    container.innerHTML = "";
 
+    // Show ASI points remaining banner above stats if points exist
+    let asiBanner = "";
+    if (characterData.asiPoints > 0) {
+        asiBanner = `<div style="width: 100%; background: #242; color: #afa; padding: 0.5rem; text-align: center; border-radius: 4px; margin-bottom: 1rem;">ASI Points Available: ${characterData.asiPoints}</div>`;
+    }
+
+    let statsHtml = asiBanner;
     statsList.forEach((stat) => {
         const score = characterData.stats[stat];
         const modifier = getModifier(score);
 
-        // เช็คว่ากด + หรือ - ได้ไหม
-        const nextCost = pointCostTable[score + 1] - pointCostTable[score];
-        const canIncrease = score < 15 && (characterData.pointsSpent + nextCost) <= maxPoints;
-        const canDecrease = score > 8;
-
-        const statBox = document.createElement("div");
-        statBox.className = "stat-box";
-        statBox.innerHTML = `
-      <div class="stat-name">${stat.toUpperCase()}</div>
-      <div class="stat-modifier">${formatModifier(modifier)}</div>
-      <div class="stat-controls">
-        <button class="btn-stat" onclick="updateStat('${stat}', -1)" ${!canDecrease ? "disabled" : ""}>-</button>
-        <span class="stat-score">${score}</span>
-        <button class="btn-stat" onclick="updateStat('${stat}', 1)" ${!canIncrease ? "disabled" : ""}>+</button>
-      </div>
-    `;
-        container.appendChild(statBox);
+        statsHtml += `
+            <div class="stat-shield">
+                <div class="stat-name">${stat.toUpperCase()}</div>
+                <div class="stat-modifier">${formatModifier(modifier)}</div>
+                <input type="number" class="stat-score-input" value="${score}" min="8" max="20" onchange="setStat('${stat}', this.value)">
+            </div>
+        `;
     });
+    container.innerHTML = statsHtml;
 };
 
-// อัปเดตข้อมูลอื่นๆ บนหน้าจอ (เช่น แต้มคงเหลือ และ Initiative)
-const updateUI = () => {
-    const pointsRemaining = maxPoints - characterData.pointsSpent;
-    document.getElementById("points-remaining").innerText = pointsRemaining;
+const renderSavesAndSkills = () => {
+    const pb = getProficiencyBonus(characterData.level);
 
-    // ตัวอย่างการลิงก์ข้อมูล: เอา DEX mod ไปใส่ใน Initiative
-    const dexMod = getModifier(characterData.stats.dex);
-    document.getElementById("display-init").innerText = formatModifier(dexMod);
+    // Saves
+    const savesCont = document.getElementById("saves-container");
+    if (savesCont) {
+        savesCont.innerHTML = "";
+        statsList.forEach(stat => {
+            const isProf = characterData.proficiencies.saves.includes(stat);
+            const mod = getModifier(characterData.stats[stat]) + (isProf ? pb : 0);
 
-    renderStatBoxes();
-};
+            savesCont.innerHTML += `
+                <div class="list-item">
+                    <div class="prof-bubble ${isProf ? 'proficient' : ''}"></div>
+                    <span class="stat-tag">${stat.toUpperCase()}</span>
+                    <span class="skill-mod">${formatModifier(mod)}</span>
+                </div>
+            `;
+        });
+    }
 
-// 4. Actions (ทำงานเมื่อปุ่มถูกกด)
-window.updateStat = (stat, change) => {
-    const currentScore = characterData.stats[stat];
-    const newScore = currentScore + change;
+    // Skills
+    const skillsCont = document.getElementById("skills-container");
+    const classKey = document.getElementById("char-class").value;
+    let allowedChoices = [];
+    let choiceLimit = 0;
 
-    // ตรวจสอบความถูกต้องเบื้องต้น
-    if (newScore >= 8 && newScore <= 15) {
-        characterData.stats[stat] = newScore;
-        characterData.pointsSpent = calculateTotalPointsSpent();
-        updateUI(); // สั่งวาด UI ใหม่ทั้งหมดตาม State ล่าสุด
+    if (classKey && window.dndData.classes[classKey]?.skillChoices) {
+        allowedChoices = window.dndData.classes[classKey].skillChoices.options || [];
+        choiceLimit = window.dndData.classes[classKey].skillChoices.amount || 0;
+    }
+
+    // Update Banner
+    const banner = document.getElementById("skill-choice-banner");
+    if (choiceLimit > 0) {
+        const remaining = choiceLimit - characterData.selections.skillChoices.length;
+        if (remaining > 0) {
+            banner.style.display = 'block';
+            banner.innerHTML = `You can choose <strong>${remaining}</strong> more skill(s) from your class. Highlighted below.`;
+        } else {
+            banner.style.display = 'none';
+        }
+    } else {
+        banner.style.display = 'none';
+    }
+
+    if (skillsCont) {
+        skillsCont.innerHTML = "";
+        allSkills.forEach(skill => {
+            const isAutoProf = characterData.proficiencies.skills.includes(skill.id) && !characterData.selections.skillChoices.includes(skill.id);
+            const isChosen = characterData.selections.skillChoices.includes(skill.id);
+            const isProf = isAutoProf || isChosen;
+            const baseStat = characterData.stats[skill.stat];
+            const mod = getModifier(baseStat) + (isProf ? pb : 0);
+
+            const canChoose = allowedChoices.includes(skill.id) && !isAutoProf;
+            const limitReached = characterData.selections.skillChoices.length >= choiceLimit;
+
+            let rowStyle = "";
+            let clickHandler = "";
+
+            if (isChosen) {
+                rowStyle = "border-left: 3px solid #d4af37; background: rgba(212, 175, 55, 0.1);";
+                clickHandler = `onclick="toggleSkillChoice('${skill.id}', ${choiceLimit})" style="cursor:pointer;" title="Click to unchoose this skill"`;
+            } else if (canChoose && !limitReached) {
+                rowStyle = "border-left: 3px solid #666; background: rgba(255, 255, 255, 0.05);";
+                clickHandler = `onclick="toggleSkillChoice('${skill.id}', ${choiceLimit})" style="cursor:pointer;" title="Click to choose this skill"`;
+            }
+
+            skillsCont.innerHTML += `
+                <div class="list-item" style="${rowStyle}" ${clickHandler}>
+                    <div class="prof-bubble ${isProf ? 'proficient' : ''}"></div>
+                    <span class="stat-tag">${skill.stat.toUpperCase()}</span>
+                    <span class="skill-name">${skill.name}</span>
+                    <span class="skill-mod">${formatModifier(mod)}</span>
+                    <span class="skill-score">${baseStat}</span>
+                </div>
+            `;
+        });
     }
 };
 
-// 5. Initialize (เริ่มทำงานตอนเปิดหน้าเว็บ)
+window.toggleSkillChoice = (skillId, limit) => {
+    const idx = characterData.selections.skillChoices.indexOf(skillId);
+    if (idx > -1) {
+        characterData.selections.skillChoices.splice(idx, 1);
+    } else {
+        if (characterData.selections.skillChoices.length < limit) {
+            characterData.selections.skillChoices.push(skillId);
+        } else {
+            alert(`You can only choose ${limit} skills.`);
+        }
+    }
+    updateUI();
+};
+
+const updateUI = () => {
+    updateProficiencies();
+    updateInventoryAndFeatures();
+
+    const pointsRemaining = maxPoints - characterData.pointsSpent;
+    const pointsEl = document.getElementById("points-remaining");
+    if (pointsEl) pointsEl.innerText = pointsRemaining;
+
+    const banner = document.getElementById("point-buy-banner");
+    if (banner) {
+        if (characterData.pointsSpent >= maxPoints && characterData.asiPoints === 0) {
+            banner.style.display = 'none';
+        } else {
+            banner.style.display = 'flex';
+        }
+    }
+
+    const dexMod = getModifier(characterData.stats.dex);
+    const initEl = document.getElementById("display-init");
+    if (initEl) initEl.innerText = formatModifier(dexMod);
+
+    renderStatBoxes();
+    renderSavesAndSkills();
+};
+
+window.setStat = (stat, value) => {
+    let newScore = parseInt(value, 10);
+    if (isNaN(newScore) || newScore < 8) newScore = 8;
+
+    // Cap at 20 normally
+    if (newScore > 20) newScore = 20;
+
+    const diff = newScore - characterData.stats[stat];
+
+    // If they are spending ASI points (independent of point buy)
+    if (diff > 0 && characterData.asiPoints > 0) {
+        characterData.stats[stat] = newScore;
+        characterData.asiPoints -= diff;
+        updateUI();
+        return;
+    }
+
+    // Otherwise standard point buy Logic
+    let currentBaseScore = characterData.baseStats[stat];
+
+    // Calculate difference being asked for Point Buy
+    let newBaseScore = currentBaseScore + diff;
+    if (newBaseScore > 15) {
+        alert("Point buy maximum is 15 before ASI/Racial bonuses!");
+        updateUI();
+        return;
+    }
+
+    characterData.baseStats[stat] = newBaseScore;
+    let newPoints = calculateTotalPointsSpent();
+
+    if (newPoints > maxPoints) {
+        characterData.baseStats[stat] = currentBaseScore; // revert
+        alert("Not enough points!");
+    } else {
+        characterData.pointsSpent = newPoints;
+        characterData.stats[stat] = newScore;
+    }
+    updateUI();
+};
+
 document.addEventListener("DOMContentLoaded", () => {
+    populateDropdowns();
     characterData.pointsSpent = calculateTotalPointsSpent();
     updateUI();
 });

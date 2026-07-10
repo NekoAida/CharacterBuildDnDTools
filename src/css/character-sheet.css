@@ -1,95 +1,400 @@
 /* =========================================================
-   Pathbuilder 2e Inspired Theme (Dark & Utilitarian)
+   D&D Beyond Inspired Theme (Dark & Gritty)
 ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500;700;900&display=swap');
+
 :root {
-    --pb-bg-main: #121212;
-    /* พื้นหลังหน้าเว็บ */
-    --pb-bg-panel: #1e1e1e;
-    /* พื้นหลังกล่อง/แผงข้อมูล */
-    --pb-bg-input: #2d2d2d;
-    /* ช่องกรอกข้อมูล */
-    --pb-border: #333333;
-    /* สีเส้นขอบ */
-    --pb-border-focus: #bb86fc;
-    /* สีเน้นขอบ (โทนม่วงแบบ Material Dark) */
-    --pb-text-main: #e0e0e0;
-    /* สีตัวอักษรหลัก */
-    --pb-text-muted: #9e9e9e;
-    /* สีตัวอักษรรอง */
-    --pb-accent: #3700b3;
-    /* สีตกแต่งหลัก */
-    --pb-btn-hover: #383838;
+    --bg-dark: #0a0a0a;
+    --bg-panel: #161618;
+    --bg-input: #1e1e20;
+    --border-color: #3b3c40;
+    --border-highlight: #5a5b60;
+    --text-main: #dedede;
+    --text-muted: #949494;
+    --accent-gold: #d4af37;
+    --accent-gold-hover: #f1cf5b;
+    --text-gold: #ebd48e;
+    
+    --font-main: 'Roboto', sans-serif;
+    --font-title: 'Playfair Display', serif;
 }
 
-/* บังคับสีพื้นหลังของทั้งแอป (ถ้ามีคลาสนี้ใน App Layout) */
-body,
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-main);
+}
+
+/* Background gradient effect */
 .app-container {
-    background-color: var(--pb-bg-main);
-    color: var(--pb-text-main);
-}
-
-/* Container หลักของหน้า Sheet */
-.sheet-container {
-    background-color: var(--pb-bg-main);
-    padding: 1rem;
-    max-width: 1000px;
-    margin: 0 auto;
-    font-family: 'Roboto', 'Segoe UI', sans-serif;
-    /* ฟอนต์เรียบๆ แบบ Pathbuilder */
-}
-
-/* Header (ส่วนกรอกชื่อ อาชีพ) */
-.sheet-header {
     display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--pb-border);
+    height: 100vh;
+    background: radial-gradient(circle at top center, rgba(120, 20, 20, 0.25) 0%, var(--bg-dark) 50%);
+    background-size: 100% 100%;
+    overflow: hidden;
 }
 
-.header-details {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    flex: 1;
+/* Main Content Area */
+.main-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 2rem 2rem 4rem 2rem;
 }
 
-.header-field {
+/* Sidebar */
+.sidebar {
+    width: 60px;
+    background-color: #0d0d0d;
+    border-left: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
-    flex: 1;
-    min-width: 120px;
+    align-items: center;
+    padding-top: 1rem;
+    flex-shrink: 0;
+    z-index: 10;
 }
 
-.header-field label {
+.sidebar-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    padding: 1rem 0;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: center;
+}
+
+.sidebar-btn:hover {
+    color: var(--text-main);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-btn.active {
+    color: var(--accent-gold);
+    border-left: 3px solid var(--accent-gold);
+    background-color: rgba(212, 175, 55, 0.1);
+}
+
+/* Tab Management */
+.tab-pane {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Page Header */
+.character-header {
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 2rem;
+    gap: 1.5rem;
+}
+
+.character-header h1 {
+    font-family: var(--font-title);
+    font-size: 3.5rem;
+    margin: 0;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.header-inputs {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+}
+
+.header-inputs input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    font-size: 1rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.header-inputs input:focus,
+.header-inputs select:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+}
+
+.header-inputs select {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    font-size: 1rem;
+    padding: 0.25rem 0.5rem;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+.header-inputs select option {
+    background: var(--bg-panel);
+    color: var(--text-main);
+}
+
+/* Layout for Details Tab */
+.details-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr 300px;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* Panel Box Common */
+.panel-box {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    position: relative;
+}
+
+.panel-header {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-gold);
+    text-transform: uppercase;
+    margin-top: -0.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.panel-header::before, .panel-header::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border-color);
+}
+
+/* Left Column Specifics */
+.portrait-container {
+    width: 100%;
+    aspect-ratio: 1;
+    background-color: #222;
+    border: 2px solid var(--accent-gold);
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.portrait-container svg {
+    width: 70%;
+    height: 70%;
+    fill: #555;
+}
+
+.combat-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.combat-shield {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    width: 80px;
+    height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.combat-shield.ac {
+    width: 100px;
+    height: 110px;
+    border-color: var(--accent-gold);
+    background-color: #111;
+}
+
+.shield-label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+.shield-value {
+    font-size: 1.5rem;
+    font-weight: 900;
+}
+
+.ac .shield-value {
+    font-size: 2.2rem;
+}
+
+.hp-box {
+    margin-bottom: 1rem;
+}
+.hp-label {
     font-size: 0.7rem;
     text-transform: uppercase;
-    color: var(--pb-text-muted);
+    color: var(--accent-gold);
     font-weight: 700;
     margin-bottom: 0.25rem;
-    letter-spacing: 0.5px;
 }
-
-.header-field input {
-    background-color: var(--pb-bg-input);
-    border: 1px solid var(--pb-border);
-    color: var(--pb-text-main);
+.hp-input-row {
+    display: flex;
+    background: #000;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     padding: 0.5rem;
-    font-size: 0.95rem;
-    transition: border-color 0.2s;
+}
+.hp-input-row input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+    width: 50%;
+    text-align: center;
+}
+.hp-input-row span {
+    color: var(--text-muted);
+    align-self: center;
 }
 
-.header-field input:focus {
-    outline: none;
-    border-color: var(--pb-border-focus);
+/* Center Column Specifics */
+.abilities-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
 }
 
-/* Point Buy Banner (ป้ายบอกแต้ม) */
+.stat-shield {
+    flex: 1;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding-top: 0.5rem;
+    border-top: 3px solid var(--border-highlight);
+}
+
+.stat-name {
+    font-size: 0.75rem;
+    color: var(--text-gold);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.stat-modifier {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #fff;
+    margin: 0.25rem 0;
+}
+
+.stat-score-input {
+    width: 100%;
+    background: #000;
+    border: none;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-main);
+    text-align: center;
+    font-size: 0.9rem;
+    padding: 0.25rem 0;
+    border-radius: 0 0 6px 6px;
+    -moz-appearance: textfield;
+}
+
+/* List Items (Skills & Saves) */
+.list-item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    border-bottom: 1px solid #222;
+}
+.list-item:last-child {
+    border-bottom: none;
+}
+
+.list-item:nth-child(even) {
+    background-color: rgba(255,255,255,0.02);
+}
+
+.list-item:hover {
+    background-color: rgba(255,255,255,0.05);
+}
+
+.prof-bubble {
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--text-muted);
+    border-radius: 50%;
+    margin-right: 0.75rem;
+    cursor: pointer;
+}
+.prof-bubble.proficient {
+    background-color: var(--text-main);
+    border-color: var(--text-main);
+}
+
+.stat-tag {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    width: 30px;
+    font-weight: 700;
+}
+
+.skill-name {
+    flex-grow: 1;
+    font-size: 0.9rem;
+}
+
+.skill-mod {
+    font-weight: 700;
+    font-size: 1.1rem;
+    width: 40px;
+    text-align: right;
+}
+
+.skill-score {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    width: 30px;
+    text-align: right;
+}
+
+/* Point Buy Box for Features tab (reused) */
 .point-buy-banner {
-    background-color: var(--pb-bg-panel);
-    border: 1px solid var(--pb-border);
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
     padding: 0.75rem 1rem;
     border-radius: 4px;
     display: flex;
@@ -98,249 +403,137 @@ body,
     margin-bottom: 1.5rem;
 }
 
-.point-buy-banner h3 {
-    margin: 0;
-    font-size: 1rem;
-    color: var(--pb-text-main);
-}
-
 .points-badge {
-    background-color: #03dac6;
-    /* สีเขียวมิ้นต์ (Secondary color ของ Material Dark) */
+    background-color: var(--accent-gold);
     color: #000;
     padding: 0.15rem 0.6rem;
     border-radius: 4px;
     font-weight: bold;
-    font-size: 1rem;
 }
 
-/* Sheet Grid Layout */
-.sheet-grid {
-    display: grid;
-    grid-template-columns: 240px 1fr;
-    gap: 1.5rem;
-}
-
-/* Ability Score Boxes (กล่องสเตตัสแบบเหลี่ยมๆ แน่นๆ) */
-.abilities-section {
+/* Inventory Styles */
+.inventory-header {
     display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+    gap: 1rem;
+    margin-bottom: 1rem;
 }
 
-.stat-box {
-    background-color: var(--pb-bg-panel);
-    border: 1px solid var(--pb-border);
-    border-radius: 4px;
-    padding: 0.75rem;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
+.inv-capacity-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 1rem;
+    flex-grow: 1;
+    display: flex;
+    justify-content: space-around;
+}
+
+.inv-stat {
     text-align: center;
 }
-
-.stat-name {
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--pb-text-muted);
+.inv-stat-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
     text-transform: uppercase;
-    text-align: left;
 }
-
-.stat-modifier {
+.inv-stat-value {
     font-size: 1.5rem;
     font-weight: 900;
-    color: var(--pb-text-main);
-    grid-column: 1 / -1;
-    /* ให้ modifier อยู่บรรทัดใหม่ */
-    margin: 0.25rem 0;
 }
 
-.stat-controls {
-    grid-column: 1 / -1;
+.currency-row {
     display: flex;
-    justify-content: center;
-    align-items: center;
     gap: 0.5rem;
-    background-color: var(--pb-bg-input);
-    padding: 0.25rem;
-    border-radius: 4px;
-}
-
-.stat-score {
-    font-size: 1.1rem;
-    width: 30px;
-    font-weight: 700;
-}
-
-.btn-stat {
-    background-color: transparent;
-    border: 1px solid var(--pb-border);
-    color: var(--pb-text-main);
-    width: 28px;
-    height: 28px;
-    border-radius: 4px;
-    font-size: 1rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.1s;
-}
-
-.btn-stat:hover:not(:disabled) {
-    background-color: var(--pb-btn-hover);
-}
-
-.btn-stat:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-}
-
-/* Combat Stats & Skills */
-.combat-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
     margin-bottom: 1.5rem;
 }
 
-.combat-box {
-    background-color: var(--pb-bg-panel);
-    border: 1px solid var(--pb-border);
-    border-radius: 4px;
-    padding: 1rem 0.5rem;
-    text-align: center;
+.currency-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
     display: flex;
-    flex-direction: column;
-}
-
-.box-label {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    font-weight: 700;
-    color: var(--pb-text-muted);
-    margin-bottom: 0.5rem;
-    letter-spacing: 0.5px;
-}
-
-.box-value {
-    font-size: 1.75rem;
-    font-weight: 900;
-    color: var(--pb-text-main);
-}
-
-.skills-box {
-    background-color: var(--pb-bg-panel);
-    border: 1px solid var(--pb-border);
-    border-radius: 4px;
-    padding: 1rem;
-    min-height: 300px;
-}
-
-.skills-box h3 {
-    margin-top: 0;
-    font-size: 1rem;
-    color: var(--pb-text-muted);
-    border-bottom: 1px solid var(--pb-border);
-    padding-bottom: 0.5rem;
-    margin-bottom: 1rem;
-}
-
-/* =========================================================
-   Home Page Styles
-========================================================= */
-.home-container {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 2rem;
-    text-align: center;
-}
-
-.home-hero {
-    padding: 4rem 1rem;
-    background: linear-gradient(135deg, var(--pb-bg-panel), var(--pb-bg-input));
-    border: 1px solid var(--pb-border);
-    border-radius: 12px;
-    margin-bottom: 3rem;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-}
-
-.home-hero h1 {
-    font-size: 3rem;
-    font-weight: 900;
-    margin: 0 0 1rem 0;
-    color: #fff;
-    letter-spacing: 1px;
-}
-
-.home-hero p {
-    font-size: 1.2rem;
-    color: var(--pb-text-muted);
-    margin-bottom: 2.5rem;
-}
-
-.btn-primary {
-    display: inline-block;
-    background-color: var(--pb-accent);
-    color: #fff;
-    padding: 1rem 2.5rem;
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 1.2rem;
-    font-weight: 700;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(55, 0, 179, 0.4);
-}
-
-.btn-primary:hover {
-    background-color: #531ee0;
-    box-shadow: 0 6px 20px rgba(55, 0, 179, 0.6);
-    transform: translateY(-2px);
-}
-
-.classes-section h2 {
-    font-size: 2rem;
-    color: var(--pb-text-main);
-    margin-bottom: 2rem;
-}
-
-.class-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1.5rem;
-}
-
-.class-card {
-    background-color: var(--pb-bg-panel);
-    border: 1px solid var(--pb-border);
-    border-radius: 12px;
-    padding: 2rem 1rem;
-    text-align: center;
-    text-decoration: none;
-    color: var(--pb-text-main);
-    transition: all 0.3s ease;
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
+    padding: 0.5rem;
+    flex: 1;
 }
 
-.class-card:hover {
-    border-color: var(--pb-border-focus);
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
-    background-color: var(--pb-bg-input);
+.coin-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    background: #555; /* placeholder */
+}
+.coin-cp { background: #b87333; }
+.coin-sp { background: #c0c0c0; }
+.coin-ep { background: #50c878; }
+.coin-gp { background: var(--accent-gold); }
+.coin-pp { background: #e5e4e2; }
+
+.currency-box input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    text-align: right;
 }
 
-.class-icon {
-    font-size: 3rem;
+.search-bar {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    color: #fff;
     margin-bottom: 1rem;
 }
 
-.class-card h3 {
-    margin: 0;
-    font-size: 1.25rem;
+/* Buttons */
+.btn-primary {
+    background-color: var(--accent-gold);
+    color: #000;
+    border: none;
+    padding: 0.75rem 1.5rem;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+}
+.btn-primary:hover {
+    background-color: var(--accent-gold-hover);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .details-layout {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column-reverse;
+    }
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+        padding-top: 0;
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+    }
+    .sidebar-btn {
+        padding: 1rem;
+    }
+    .sidebar-btn.active {
+        border-left: none;
+        border-top: 3px solid var(--accent-gold);
+    }
+    .abilities-row {
+        flex-wrap: wrap;
+    }
+    .stat-shield {
+        flex: 1 1 30%;
+    }
 }

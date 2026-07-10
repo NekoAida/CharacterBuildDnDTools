@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbarian — CharacterBuildDnDTools</title>
+    <link rel="stylesheet" href="/src/css/style.css">
+    <style>
+        .class-table { width: 100%; border-collapse: collapse; margin-bottom: 2rem; font-size: 0.9rem; }
+        .class-table th, .class-table td { border: 1px solid var(--pb-border); padding: 0.5rem; text-align: left; }
+        .class-table th { background: var(--pb-bg-input); color: #d4af37; }
+        .class-table tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+    </style>
+</head>
+<body class="app-container">
+    <div class="app-layout">
+        <div id="sidebar-container"></div>
+        <main class="main-content">
+            <div class="main-content-inner">
+                <nav class="breadcrumb">
+                    <a href="../../../index.html">Home</a> <span class="breadcrumb-separator">›</span>
+                    <a href="../index.html">Classes</a> <span class="breadcrumb-separator">›</span>
+                    <span>Barbarian</span>
+                </nav>
+                
+                <header class="page-header">
+                    <span class="page-header-icon">🪓</span>
+                    <h1>Barbarian</h1>
+                    <p class="page-header-subtitle">Primal warriors powered by rage</p>
+                </header>
+
+                <section class="content-section">
+                    <p>Barbarians are mighty warriors who are powered by primal forces of the multiverse that manifest as a Rage. More than a mere emotion—and not limited to anger—this Rage is an incarnation of a predator’s ferocity, a storm’s fury, and a sea’s turmoil.</p>
+                    <p>Some Barbarians personify their Rage as a fierce spirit or revered forebear. Others see it as a connection to the pain and anguish of the world, as an impersonal tangle of wild magic, or as an expression of their own deepest self. For every Barbarian, their Rage is a power that fuels not just battle prowess, but also uncanny reflexes and heightened senses.</p>
+                    <p>Barbarians often serve as protectors and leaders in their communities. They charge headlong into danger so those under their protection don’t have to. Their courage in the face of danger makes Barbarians perfectly suited for adventure.</p>
+                </section>
+
+                <section class="content-section">
+                    <h2>Core Barbarian Traits</h2>
+                    <table class="class-table">
+                        <tr><th>Primary Ability</th><td>Strength</td></tr>
+                        <tr><th>Hit Point Die</th><td>D12 per Barbarian level</td></tr>
+                        <tr><th>Saving Throw Proficiencies</th><td>Strength and Constitution</td></tr>
+                        <tr><th>Skill Proficiencies</th><td>Choose 2: Animal Handling, Athletics, Intimidation, Nature, Perception, or Survival</td></tr>
+                        <tr><th>Weapon Proficiencies</th><td>Simple and Martial weapons</td></tr>
+                        <tr><th>Armor Training</th><td>Light and Medium armor and Shields</td></tr>
+                        <tr><th>Starting Equipment</th><td>Choose A or B: (A) Greataxe, 4 Handaxes, Explorer’s Pack, and 15 GP; or (B) 75 GP</td></tr>
+                    </table>
+                </section>
+
+                <section class="content-section">
+                    <h2>Barbarian Features</h2>
+                    <table class="class-table" style="text-align: center;">
+                        <tr>
+                            <th style="text-align:center;">Level</th>
+                            <th style="text-align:center;">PB</th>
+                            <th>Class Features</th>
+                            <th style="text-align:center;">Rages</th>
+                            <th style="text-align:center;">Rage Dmg</th>
+                            <th style="text-align:center;">Mastery</th>
+                        </tr>
+                        <tr><td>1</td><td>+2</td><td style="text-align:left;">Rage, Unarmored Defense, Weapon Mastery</td><td>2</td><td>+2</td><td>2</td></tr>
+                        <tr><td>2</td><td>+2</td><td style="text-align:left;">Danger Sense, Reckless Attack</td><td>2</td><td>+2</td><td>2</td></tr>
+                        <tr><td>3</td><td>+2</td><td style="text-align:left;">Barbarian Subclass, Primal Knowledge</td><td>3</td><td>+2</td><td>2</td></tr>
+                        <tr><td>4</td><td>+2</td><td style="text-align:left;">Ability Score Improvement</td><td>3</td><td>+2</td><td>3</td></tr>
+                        <tr><td>5</td><td>+3</td><td style="text-align:left;">Extra Attack, Fast Movement</td><td>3</td><td>+2</td><td>3</td></tr>
+                        <tr><td>6</td><td>+3</td><td style="text-align:left;">Subclass feature</td><td>4</td><td>+2</td><td>3</td></tr>
+                        <tr><td>7</td><td>+3</td><td style="text-align:left;">Feral Instinct, Instinctive Pounce</td><td>4</td><td>+2</td><td>3</td></tr>
+                        <tr><td>8</td><td>+3</td><td style="text-align:left;">Ability Score Improvement</td><td>4</td><td>+2</td><td>3</td></tr>
+                        <tr><td>9</td><td>+4</td><td style="text-align:left;">Brutal Strike</td><td>4</td><td>+3</td><td>3</td></tr>
+                        <tr><td>10</td><td>+4</td><td style="text-align:left;">Subclass feature</td><td>4</td><td>+3</td><td>4</td></tr>
+                        <tr><td>11</td><td>+4</td><td style="text-align:left;">Relentless Rage</td><td>4</td><td>+3</td><td>4</td></tr>
+                        <tr><td>12</td><td>+4</td><td style="text-align:left;">Ability Score Improvement</td><td>5</td><td>+3</td><td>4</td></tr>
+                        <tr><td>13</td><td>+5</td><td style="text-align:left;">Improved Brutal Strike</td><td>5</td><td>+3</td><td>4</td></tr>
+                        <tr><td>14</td><td>+5</td><td style="text-align:left;">Subclass feature</td><td>5</td><td>+3</td><td>4</td></tr>
+                        <tr><td>15</td><td>+5</td><td style="text-align:left;">Persistent Rage</td><td>5</td><td>+3</td><td>4</td></tr>
+                        <tr><td>16</td><td>+5</td><td style="text-align:left;">Ability Score Improvement</td><td>5</td><td>+4</td><td>4</td></tr>
+                        <tr><td>17</td><td>+6</td><td style="text-align:left;">Improved Brutal Strike</td><td>6</td><td>+4</td><td>4</td></tr>
+                        <tr><td>18</td><td>+6</td><td style="text-align:left;">Indomitable Might</td><td>6</td><td>+4</td><td>4</td></tr>
+                        <tr><td>19</td><td>+6</td><td style="text-align:left;">Epic Boon</td><td>6</td><td>+4</td><td>4</td></tr>
+                        <tr><td>20</td><td>+6</td><td style="text-align:left;">Primal Champion</td><td>6</td><td>+4</td><td>4</td></tr>
+                    </table>
+                </section>
+
+                <section class="content-section">
+                    <h2>Class Features Details</h2>
+                    
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Rage</h3><div><span class="feature-level">Level 1</span></div></div>
+                        <div class="feature-body expanded">
+                            <p>You can imbue yourself with a primal power called Rage, a force that grants you extraordinary might and resilience. You can enter it as a Bonus Action if you aren’t wearing Heavy armor.</p>
+                            <p>You can enter your Rage the number of times shown for your Barbarian level in the Rages column of the Barbarian Features table. You regain one expended use when you finish a Short Rest, and you regain all expended uses when you finish a Long Rest.</p>
+                            <ul>
+                                <li><strong>Damage Resistance.</strong> You have Resistance to Bludgeoning, Piercing, and Slashing damage.</li>
+                                <li><strong>Rage Damage.</strong> When you make an attack using Strength—with either a weapon or an Unarmed Strike—and deal damage to the target, you gain a bonus to the damage that increases as you gain levels as a Barbarian.</li>
+                                <li><strong>Strength Advantage.</strong> You have Advantage on Strength checks and Strength saving throws.</li>
+                                <li><strong>No Concentration or Spells.</strong> You can’t maintain Concentration, and you can’t cast spells.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Unarmored Defense</h3><div><span class="feature-level">Level 1</span></div></div>
+                        <div class="feature-body expanded"><p>While you aren’t wearing any armor, your base Armor Class equals 10 plus your Dexterity and Constitution modifiers. You can use a Shield and still gain this benefit.</p></div>
+                    </div>
+
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Weapon Mastery</h3><div><span class="feature-level">Level 1</span></div></div>
+                        <div class="feature-body expanded"><p>Your training with weapons allows you to use the mastery properties of two kinds of Simple or Martial Melee weapons of your choice. Whenever you finish a Long Rest, you can practice weapon drills and change one of those weapon choices.</p></div>
+                    </div>
+                    
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Danger Sense</h3><div><span class="feature-level">Level 2</span></div></div>
+                        <div class="feature-body expanded"><p>You gain an uncanny sense of when things aren’t as they should be, giving you an edge when you dodge perils. You have Advantage on Dexterity saving throws unless you have the Incapacitated condition.</p></div>
+                    </div>
+                    
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Reckless Attack</h3><div><span class="feature-level">Level 2</span></div></div>
+                        <div class="feature-body expanded"><p>You can throw aside all concern for defense to attack with increased ferocity. When you make your first attack roll on your turn, you can decide to attack recklessly. Doing so gives you Advantage on attack rolls using Strength until the start of your next turn, but attack rolls against you have Advantage during that time.</p></div>
+                    </div>
+
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Barbarian Subclass</h3><div><span class="feature-level">Level 3</span></div></div>
+                        <div class="feature-body expanded"><p>You gain a Barbarian subclass of your choice. A subclass is a specialization that grants you features at certain Barbarian levels. For the rest of your career, you gain each of your subclass’s features that are of your Barbarian level or lower.</p></div>
+                    </div>
+
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Primal Knowledge</h3><div><span class="feature-level">Level 3</span></div></div>
+                        <div class="feature-body expanded">
+                            <p>You gain proficiency in another skill of your choice from the skill list available to Barbarians at level 1.</p>
+                            <p>In addition, while your Rage is active, you can channel primal power when you attempt certain tasks; whenever you make an ability check using one of the following skills, you can make it as a Strength check even if it normally uses a different ability: Acrobatics, Intimidation, Perception, Stealth, or Survival.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Ability Score Improvement</h3><div><span class="feature-level">Level 4, 8, 12, 16</span></div></div>
+                        <div class="feature-body expanded"><p>You gain the Ability Score Improvement feat or another feat of your choice for which you qualify.</p></div>
+                    </div>
+                    
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Extra Attack</h3><div><span class="feature-level">Level 5</span></div></div>
+                        <div class="feature-body expanded"><p>You can attack twice instead of once whenever you take the Attack action on your turn.</p></div>
+                    </div>
+
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Fast Movement</h3><div><span class="feature-level">Level 5</span></div></div>
+                        <div class="feature-body expanded"><p>Your speed increases by 10 feet while you aren’t wearing Heavy armor.</p></div>
+                    </div>
+
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Feral Instinct</h3><div><span class="feature-level">Level 7</span></div></div>
+                        <div class="feature-body expanded"><p>Your instincts are so honed that you have Advantage on Initiative rolls.</p></div>
+                    </div>
+
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Instinctive Pounce</h3><div><span class="feature-level">Level 7</span></div></div>
+                        <div class="feature-body expanded"><p>As part of the Bonus Action you take to enter your Rage, you can move up to half your Speed.</p></div>
+                    </div>
+
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Brutal Strike</h3><div><span class="feature-level">Level 9</span></div></div>
+                        <div class="feature-body expanded">
+                            <p>If you use Reckless Attack, you can forgo any Advantage on one Strength-based attack roll of your choice on your turn. If it hits, the target takes an extra 1d10 damage and you cause one Brutal Strike effect of your choice:</p>
+                            <ul>
+                                <li><strong>Forceful Blow.</strong> The target is pushed 15 feet straight away from you. You can then move up to half your Speed straight toward the target without provoking Opportunity Attacks.</li>
+                                <li><strong>Hamstring Blow.</strong> The target’s Speed is reduced by 15 feet until the start of your next turn.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Relentless Rage</h3><div><span class="feature-level">Level 11</span></div></div>
+                        <div class="feature-body expanded"><p>If you drop to 0 Hit Points while your Rage is active and don’t die outright, you can make a DC 10 Constitution saving throw. If you succeed, your Hit Points instead change to a number equal to twice your Barbarian level.</p></div>
+                    </div>
+
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Improved Brutal Strike</h3><div><span class="feature-level">Level 13, 17</span></div></div>
+                        <div class="feature-body expanded">
+                            <p>You have honed new ways to attack furiously. The following effects are now among your Brutal Strike options:</p>
+                            <ul>
+                                <li><strong>Staggering Blow.</strong> The target has Disadvantage on the next saving throw it makes, and it can’t make Opportunity Attacks until the start of your next turn.</li>
+                                <li><strong>Sundering Blow.</strong> Before the start of your next turn, the next attack roll made by another creature against the target gains a +5 bonus to the roll.</li>
+                            </ul>
+                            <p>At Level 17, the extra damage increases to 2d10 and you can use two different Brutal Strike effects whenever you use your Brutal Strike feature.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Persistent Rage</h3><div><span class="feature-level">Level 15</span></div></div>
+                        <div class="feature-body expanded"><p>When you roll Initiative, you can regain all expended uses of Rage. After you regain uses of Rage in this way, you can’t do so again until you finish a Long Rest. In addition, your Rage is so fierce that it now lasts for 10 minutes without you needing to do anything to extend it from round to round.</p></div>
+                    </div>
+
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Indomitable Might</h3><div><span class="feature-level">Level 18</span></div></div>
+                        <div class="feature-body expanded"><p>If your total for a Strength check or Strength saving throw is less than your Strength score, you can use that score in place of the total.</p></div>
+                    </div>
+                    
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Epic Boon</h3><div><span class="feature-level">Level 19</span></div></div>
+                        <div class="feature-body expanded"><p>You gain an Epic Boon feat or another feat of your choice for which you qualify.</p></div>
+                    </div>
+
+                    <div class="feature-block">
+                        <div class="feature-header"><h3>Primal Champion</h3><div><span class="feature-level">Level 20</span></div></div>
+                        <div class="feature-body expanded"><p>You embody primal power. Your Strength and Constitution scores increase by 4, and their maximum is now 25.</p></div>
+                    </div>
+
+                </section>
+
+                <section class="content-section">
+                    <h2>Subclasses</h2>
+                    <div class="card-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                        <a href="../subclass/barbarian/berserker.html" class="class-card">
+                            <div class="class-icon">🐻</div>
+                            <h3 class="card-title">Path of the Berserker</h3>
+                            <span class="card-arrow" style="font-size: 0.8rem; color: #aaa;">View subclass →</span>
+                        </a>
+                        <a href="../subclass/barbarian/wild-heart.html" class="class-card">
+                            <div class="class-icon">🐺</div>
+                            <h3 class="card-title">Path of the Wild Heart</h3>
+                            <span class="card-arrow" style="font-size: 0.8rem; color: #aaa;">View subclass →</span>
+                        </a>
+                        <a href="../subclass/barbarian/world-tree.html" class="class-card">
+                            <div class="class-icon">🌳</div>
+                            <h3 class="card-title">Path of the World Tree</h3>
+                            <span class="card-arrow" style="font-size: 0.8rem; color: #aaa;">View subclass →</span>
+                        </a>
+                        <a href="../subclass/barbarian/zealot.html" class="class-card">
+                            <div class="class-icon">⚡</div>
+                            <h3 class="card-title">Path of the Zealot</h3>
+                            <span class="card-arrow" style="font-size: 0.8rem; color: #aaa;">View subclass →</span>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+    <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>
