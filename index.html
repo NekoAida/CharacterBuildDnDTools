@@ -1,201 +1,426 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="CharacterBuildDnDTools — A comprehensive D&D 5e PHB 2024 character building rulebook. Browse classes, species, backgrounds, feats, and weapon masteries.">
-  <meta name="keywords" content="D&D, DnD, 5e, PHB 2024, character build, classes, rulebook">
-  <title>CharacterBuildDnDTools — D&D 5e Rulebook</title>
-  <link rel="stylesheet" href="/src/css/style.css">
-  <link rel="icon" type="image/x-icon" href="/public/images/favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathbuilder 2e Inspired Sheet</title>
+    <style>
+        /* =========================================================
+           Pathbuilder 2e Inspired Theme (Dark & Utilitarian)
+        ========================================================= */
+        :root {
+          --pb-bg-main: #121212;        /* พื้นหลังหน้าเว็บ */
+          --pb-bg-panel: #1e1e1e;       /* พื้นหลังกล่อง/แผงข้อมูล */
+          --pb-bg-input: #2d2d2d;       /* ช่องกรอกข้อมูล */
+          --pb-border: #333333;         /* สีเส้นขอบ */
+          --pb-border-focus: #bb86fc;   /* สีเน้นขอบ (โทนม่วงแบบ Material Dark) */
+          --pb-text-main: #e0e0e0;      /* สีตัวอักษรหลัก */
+          --pb-text-muted: #9e9e9e;     /* สีตัวอักษรรอง */
+          --pb-accent: #3700b3;         /* สีตกแต่งหลัก */
+          --pb-btn-hover: #383838;
+        }
+
+        /* รีเซ็ตพื้นฐาน */
+        * {
+          box-sizing: border-box;
+        }
+
+        /* บังคับสีพื้นหลังของทั้งแอป (ถ้ามีคลาสนี้ใน App Layout) */
+        body, .app-container {
+          background-color: var(--pb-bg-main);
+          color: var(--pb-text-main);
+          margin: 0;
+          min-height: 100vh;
+        }
+
+        /* Container หลักของหน้า Sheet */
+        .sheet-container {
+          background-color: var(--pb-bg-main);
+          padding: 1rem;
+          max-width: 1000px;
+          margin: 0 auto;
+          font-family: 'Roboto', 'Segoe UI', sans-serif; /* ฟอนต์เรียบๆ แบบ Pathbuilder */
+        }
+
+        /* Header (ส่วนกรอกชื่อ อาชีพ) */
+        .sheet-header {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 1rem;
+          margin-bottom: 1.5rem;
+          padding-bottom: 1.5rem;
+          border-bottom: 1px solid var(--pb-border);
+        }
+
+        .header-details {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.75rem;
+          flex: 1;
+        }
+
+        .header-field {
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+          min-width: 120px;
+        }
+
+        .header-field label {
+          font-size: 0.7rem;
+          text-transform: uppercase;
+          color: var(--pb-text-muted);
+          font-weight: 700;
+          margin-bottom: 0.25rem;
+          letter-spacing: 0.5px;
+        }
+
+        .header-field input {
+          background-color: var(--pb-bg-input);
+          border: 1px solid var(--pb-border);
+          color: var(--pb-text-main);
+          border-radius: 4px;
+          padding: 0.5rem;
+          font-size: 0.95rem;
+          transition: border-color 0.2s;
+        }
+
+        .header-field input:focus {
+          outline: none;
+          border-color: var(--pb-border-focus);
+        }
+
+        /* Point Buy Banner (ป้ายบอกแต้ม) */
+        .point-buy-banner {
+          background-color: var(--pb-bg-panel);
+          border: 1px solid var(--pb-border);
+          padding: 0.75rem 1rem;
+          border-radius: 4px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 1.5rem;
+        }
+
+        .point-buy-banner h3 {
+          margin: 0;
+          font-size: 1rem;
+          color: var(--pb-text-main);
+        }
+
+        .points-badge {
+          background-color: #03dac6; /* สีเขียวมิ้นต์ (Secondary color ของ Material Dark) */
+          color: #000;
+          padding: 0.15rem 0.6rem;
+          border-radius: 4px;
+          font-weight: bold;
+          font-size: 1rem;
+        }
+
+        /* Sheet Grid Layout */
+        .sheet-grid {
+          display: grid;
+          grid-template-columns: 240px 1fr;
+          gap: 1.5rem;
+        }
+
+        /* Ability Score Boxes (กล่องสเตตัสแบบเหลี่ยมๆ แน่นๆ) */
+        .abilities-section {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        .stat-box {
+          background-color: var(--pb-bg-panel);
+          border: 1px solid var(--pb-border);
+          border-radius: 4px;
+          padding: 0.75rem;
+          display: grid;
+          grid-template-columns: 1fr auto 1fr;
+          align-items: center;
+          text-align: center;
+        }
+
+        .stat-name {
+          font-weight: 700;
+          font-size: 1.1rem;
+          color: var(--pb-text-muted);
+          text-transform: uppercase;
+          text-align: left;
+        }
+
+        .stat-modifier {
+          font-size: 1.5rem;
+          font-weight: 900;
+          color: var(--pb-text-main);
+          grid-column: 1 / -1; /* ให้ modifier อยู่บรรทัดใหม่ */
+          margin: 0.25rem 0;
+        }
+
+        .stat-controls {
+          grid-column: 1 / -1;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 0.5rem;
+          background-color: var(--pb-bg-input);
+          padding: 0.25rem;
+          border-radius: 4px;
+        }
+
+        .stat-score {
+          font-size: 1.1rem;
+          width: 30px;
+          font-weight: 700;
+        }
+
+        .btn-stat {
+          background-color: transparent;
+          border: 1px solid var(--pb-border);
+          color: var(--pb-text-main);
+          width: 28px;
+          height: 28px;
+          border-radius: 4px;
+          font-size: 1rem;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: background 0.1s;
+        }
+
+        .btn-stat:hover:not(:disabled) {
+          background-color: var(--pb-btn-hover);
+        }
+
+        .btn-stat:disabled {
+          opacity: 0.3;
+          cursor: not-allowed;
+        }
+
+        /* Combat Stats & Skills */
+        .combat-stats {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0.75rem;
+          margin-bottom: 1.5rem;
+        }
+
+        .combat-box {
+          background-color: var(--pb-bg-panel);
+          border: 1px solid var(--pb-border);
+          border-radius: 4px;
+          padding: 1rem 0.5rem;
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .box-label {
+          font-size: 0.7rem;
+          text-transform: uppercase;
+          font-weight: 700;
+          color: var(--pb-text-muted);
+          margin-bottom: 0.5rem;
+          letter-spacing: 0.5px;
+        }
+
+        .box-value {
+          font-size: 1.75rem;
+          font-weight: 900;
+          color: var(--pb-text-main);
+        }
+
+        .skills-box {
+          background-color: var(--pb-bg-panel);
+          border: 1px solid var(--pb-border);
+          border-radius: 4px;
+          padding: 1rem;
+          min-height: 300px;
+        }
+
+        .skills-box h3 {
+          margin-top: 0;
+          font-size: 1rem;
+          color: var(--pb-text-muted);
+          border-bottom: 1px solid var(--pb-border);
+          padding-bottom: 0.5rem;
+          margin-bottom: 1rem;
+        }
+        
+        .skill-item {
+          display: flex;
+          justify-content: space-between;
+          padding: 0.5rem 0;
+          border-bottom: 1px solid var(--pb-border);
+          font-size: 0.95rem;
+        }
+        
+        .skill-item:last-child {
+          border-bottom: none;
+        }
+        
+        .skill-val {
+          font-weight: bold;
+          color: #03dac6;
+        }
+        
+        @media (max-width: 768px) {
+            .sheet-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
+<body class="app-container">
+    <div class="sheet-container">
+        <!-- Header -->
+        <div class="sheet-header">
+            <div class="header-details">
+                <div class="header-field">
+                    <label>Character Name</label>
+                    <input type="text" value="Valeros" placeholder="Enter name">
+                </div>
+                <div class="header-field">
+                    <label>Class & Level</label>
+                    <input type="text" value="Fighter 1" placeholder="Class Level">
+                </div>
+                <div class="header-field">
+                    <label>Ancestry & Heritage</label>
+                    <input type="text" value="Human" placeholder="Ancestry">
+                </div>
+                <div class="header-field">
+                    <label>Background</label>
+                    <input type="text" value="Farmhand" placeholder="Background">
+                </div>
+            </div>
+        </div>
 
-<body>
+        <!-- Point Buy Banner -->
+        <div class="point-buy-banner">
+            <h3>Ability Boosts / Flaws</h3>
+            <div class="points-badge">Remaining: 0</div>
+        </div>
 
-  <div class="app-layout">
+        <!-- Sheet Grid -->
+        <div class="sheet-grid">
+            <!-- Left Column: Abilities -->
+            <div class="abilities-section">
+                <!-- STR -->
+                <div class="stat-box">
+                    <div class="stat-name">STR</div>
+                    <div class="stat-modifier">+4</div>
+                    <div class="stat-controls">
+                        <button class="btn-stat">-</button>
+                        <span class="stat-score">18</span>
+                        <button class="btn-stat">+</button>
+                    </div>
+                </div>
+                <!-- DEX -->
+                <div class="stat-box">
+                    <div class="stat-name">DEX</div>
+                    <div class="stat-modifier">+2</div>
+                    <div class="stat-controls">
+                        <button class="btn-stat">-</button>
+                        <span class="stat-score">14</span>
+                        <button class="btn-stat">+</button>
+                    </div>
+                </div>
+                <!-- CON -->
+                <div class="stat-box">
+                    <div class="stat-name">CON</div>
+                    <div class="stat-modifier">+2</div>
+                    <div class="stat-controls">
+                        <button class="btn-stat">-</button>
+                        <span class="stat-score">14</span>
+                        <button class="btn-stat">+</button>
+                    </div>
+                </div>
+                <!-- INT -->
+                <div class="stat-box">
+                    <div class="stat-name">INT</div>
+                    <div class="stat-modifier">+0</div>
+                    <div class="stat-controls">
+                        <button class="btn-stat">-</button>
+                        <span class="stat-score">10</span>
+                        <button class="btn-stat">+</button>
+                    </div>
+                </div>
+                <!-- WIS -->
+                <div class="stat-box">
+                    <div class="stat-name">WIS</div>
+                    <div class="stat-modifier">+1</div>
+                    <div class="stat-controls">
+                        <button class="btn-stat">-</button>
+                        <span class="stat-score">12</span>
+                        <button class="btn-stat">+</button>
+                    </div>
+                </div>
+                <!-- CHA -->
+                <div class="stat-box">
+                    <div class="stat-name">CHA</div>
+                    <div class="stat-modifier">+0</div>
+                    <div class="stat-controls">
+                        <button class="btn-stat">-</button>
+                        <span class="stat-score">10</span>
+                        <button class="btn-stat">+</button>
+                    </div>
+                </div>
+            </div>
 
-    <!-- Sidebar (loaded dynamically from shared component) -->
-    <div id="sidebar-container"></div>
+            <!-- Right Column: Combat & Skills -->
+            <div>
+                <!-- Combat Stats -->
+                <div class="combat-stats">
+                    <div class="combat-box">
+                        <div class="box-label">Armor Class</div>
+                        <div class="box-value">18</div>
+                    </div>
+                    <div class="combat-box">
+                        <div class="box-label">Hit Points</div>
+                        <div class="box-value">20</div>
+                    </div>
+                    <div class="combat-box">
+                        <div class="box-label">Speed</div>
+                        <div class="box-value">25 ft.</div>
+                    </div>
+                </div>
 
-    <!-- Main Content -->
-    <main class="main-content">
-      <div class="main-content-inner">
-
-        <!-- Hero Section -->
-        <section class="hero-section" id="hero">
-          <h1 class="hero-title">CharacterBuild<br>DnD Tools</h1>
-          <p class="hero-subtitle">
-            Your comprehensive guide to building characters in D&D 5th Edition (PHB 2024).
-            Explore classes, species, backgrounds, feats, and weapon masteries.
-          </p>
-          <div class="hero-badge">
-            <span class="hero-badge-dot"></span>
-            No Multiclass&ensp;•&ensp;No 3rd Party&ensp;•&ensp;PHB 2024
-          </div>
-
-          <div class="hero-actions">
-            <a href="./character-builder.html" class="btn--primary">
-              <span class="btn-icon">📝</span>
-              <span class="btn-text">Create Character</span>
-            </a>
-          </div>
-        </section>
-
-        <!-- Classes Section -->
-        <section class="content-section" id="classes-section">
-          <div class="section-heading">
-            <span class="section-heading-icon">⚔️</span>
-            <h2>Classes</h2>
-            <span class="section-heading-line"></span>
-          </div>
-
-          <div class="card-grid" id="classes-grid">
-
-            <a href="rules/classes/barbarian.html" class="card" id="card-barbarian">
-              <span class="card-icon">🪓</span>
-              <h3 class="card-title">Barbarian</h3>
-              <p class="card-description">A fierce warrior who channels primal rage to devastate foes in battle.</p>
-              <span class="card-arrow">Explore class →</span>
-            </a>
-
-            <a href="rules/classes/bard.html" class="card" id="card-bard">
-              <span class="card-icon">🎵</span>
-              <h3 class="card-title">Bard</h3>
-              <p class="card-description">A versatile performer whose music weaves magic to inspire and deceive.</p>
-              <span class="card-arrow">Explore class →</span>
-            </a>
-
-            <a href="rules/classes/cleric.html" class="card" id="card-cleric">
-              <span class="card-icon">✝️</span>
-              <h3 class="card-title">Cleric</h3>
-              <p class="card-description">A divine spellcaster who channels the power of their deity to heal and
-                protect.</p>
-              <span class="card-arrow">Explore class →</span>
-            </a>
-
-            <a href="rules/classes/druid.html" class="card" id="card-druid">
-              <span class="card-icon">🌿</span>
-              <h3 class="card-title">Druid</h3>
-              <p class="card-description">A nature priest who commands the elements and can transform into beasts.</p>
-              <span class="card-arrow">Explore class →</span>
-            </a>
-
-            <a href="rules/classes/fighter.html" class="card" id="card-fighter">
-              <span class="card-icon">🗡️</span>
-              <h3 class="card-title">Fighter</h3>
-              <p class="card-description">A master of martial combat with unmatched weapon expertise and tactics.</p>
-              <span class="card-arrow">Explore class →</span>
-            </a>
-
-            <a href="rules/classes/monk.html" class="card" id="card-monk">
-              <span class="card-icon">👊</span>
-              <h3 class="card-title">Monk</h3>
-              <p class="card-description">A disciplined warrior who harnesses ki energy for supernatural speed and
-                strikes.</p>
-              <span class="card-arrow">Explore class →</span>
-            </a>
-
-            <a href="rules/classes/paladin.html" class="card" id="card-paladin">
-              <span class="card-icon">🛡️</span>
-              <h3 class="card-title">Paladin</h3>
-              <p class="card-description">A holy knight bound by an oath, wielding divine magic and martial prowess.</p>
-              <span class="card-arrow">Explore class →</span>
-            </a>
-
-            <a href="rules/classes/ranger.html" class="card" id="card-ranger">
-              <span class="card-icon">🏹</span>
-              <h3 class="card-title">Ranger</h3>
-              <p class="card-description">A wilderness warrior who combines martial skill with nature magic.</p>
-              <span class="card-arrow">Explore class →</span>
-            </a>
-
-            <a href="rules/classes/rogue.html" class="card" id="card-rogue">
-              <span class="card-icon">🗝️</span>
-              <h3 class="card-title">Rogue</h3>
-              <p class="card-description">A cunning trickster who uses stealth and precision to exploit enemy
-                weaknesses.</p>
-              <span class="card-arrow">Explore class →</span>
-            </a>
-
-            <a href="rules/classes/sorcerer.html" class="card" id="card-sorcerer">
-              <span class="card-icon">✨</span>
-              <h3 class="card-title">Sorcerer</h3>
-              <p class="card-description">An innate spellcaster whose raw magical power flows from within.</p>
-              <span class="card-arrow">Explore class →</span>
-            </a>
-
-            <a href="rules/classes/warlock.html" class="card" id="card-warlock">
-              <span class="card-icon">🔮</span>
-              <h3 class="card-title">Warlock</h3>
-              <p class="card-description">A wielder of eldritch power granted by an otherworldly patron.</p>
-              <span class="card-arrow">Explore class →</span>
-            </a>
-
-            <a href="rules/classes/wizard.html" class="card" id="card-wizard">
-              <span class="card-icon">📖</span>
-              <h3 class="card-title">Wizard</h3>
-              <p class="card-description">A scholarly spellcaster who studies arcane knowledge to command vast magic.
-              </p>
-              <span class="card-arrow">Explore class →</span>
-            </a>
-
-          </div>
-        </section>
-
-        <!-- Other Rules Section -->
-        <section class="content-section" id="rules-section">
-          <div class="section-heading">
-            <span class="section-heading-icon">📜</span>
-            <h2>Rules & References</h2>
-            <span class="section-heading-line"></span>
-          </div>
-
-          <div class="card-grid" id="rules-grid">
-
-            <a href="rules/weapon-masteries.html" class="card card--category" id="card-weapon-masteries">
-              <span class="card-icon">⚔️</span>
-              <h3 class="card-title">Weapon Masteries</h3>
-              <p class="card-description">Master the art of weaponry. Learn about weapon mastery properties and their
-                tactical applications.</p>
-              <span class="card-arrow">View masteries →</span>
-            </a>
-
-            <a href="rules/species.html" class="card card--category" id="card-species">
-              <span class="card-icon">🧝</span>
-              <h3 class="card-title">Species</h3>
-              <p class="card-description">Explore the diverse species of the realms, from Elves and Dwarves to Tieflings
-                and Dragonborn.</p>
-              <span class="card-arrow">View species →</span>
-            </a>
-
-            <a href="rules/backgrounds.html" class="card card--category" id="card-backgrounds">
-              <span class="card-icon">📜</span>
-              <h3 class="card-title">Backgrounds</h3>
-              <p class="card-description">Define your character's origins and history. Each background provides skills
-                and a unique feat.</p>
-              <span class="card-arrow">View backgrounds →</span>
-            </a>
-
-            <a href="rules/feats.html" class="card card--category" id="card-feats">
-              <span class="card-icon">⭐</span>
-              <h3 class="card-title">Feats</h3>
-              <p class="card-description">Special abilities that give your character unique talents beyond their class
-                features.</p>
-              <span class="card-arrow">View feats →</span>
-            </a>
-
-          </div>
-        </section>
-
-      </div>
-    </main>
-
-  </div>
-
-  <script type="module" src="/src/js/main.js"></script>
-
+                <!-- Skills -->
+                <div class="skills-box">
+                    <h3>Skills</h3>
+                    <div class="skill-item">
+                        <span>Acrobatics (Dex)</span>
+                        <span class="skill-val">+2</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>Athletics (Str)</span>
+                        <span class="skill-val">+7</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>Intimidation (Cha)</span>
+                        <span class="skill-val">+3</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>Medicine (Wis)</span>
+                        <span class="skill-val">+1</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>Perception (Wis)</span>
+                        <span class="skill-val">+4</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>Stealth (Dex)</span>
+                        <span class="skill-val">+2</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>Survival (Wis)</span>
+                        <span class="skill-val">+4</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
-
 </html>
