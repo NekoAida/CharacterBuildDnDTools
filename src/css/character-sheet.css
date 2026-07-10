@@ -1,0 +1,191 @@
+/* Container หลักของหน้า Sheet */
+.sheet-container {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Header */
+.sheet-header {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.header-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    flex: 1;
+}
+
+.header-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.header-field label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.header-field input {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 0.5rem;
+    font-size: 1rem;
+    background-color: #f8fafc;
+    transition: border-color 0.2s;
+}
+
+.header-field input:focus {
+    outline: none;
+    border-color: #f472b6;
+    /* ชมพูพาสเทล */
+    background-color: #fff;
+}
+
+/* Point Buy Banner */
+.point-buy-banner {
+    background: linear-gradient(135deg, #e0f2fe, #fce7f3);
+    /* ฟ้าอ่อนไปชมพูอ่อน */
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.point-buy-banner h3 {
+    margin: 0;
+    color: #334155;
+    font-size: 1.1rem;
+}
+
+.points-badge {
+    background-color: #3b82f6;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 99px;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Sheet Grid Layout */
+.sheet-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 2rem;
+}
+
+/* Ability Score Boxes */
+.abilities-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.stat-box {
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    position: relative;
+    background-color: #fff;
+}
+
+.stat-name {
+    font-weight: 700;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-modifier {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+    color: #3b82f6;
+    /* ฟ้าพาสเทล */
+}
+
+.stat-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.stat-score {
+    font-size: 1.2rem;
+    width: 40px;
+    font-weight: 600;
+}
+
+.btn-stat {
+    background-color: #f1f5f9;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #475569;
+    transition: all 0.2s;
+}
+
+.btn-stat:hover:not(:disabled) {
+    background-color: #e2e8f0;
+}
+
+.btn-stat:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Combat Stats (ขวา) */
+.combat-stats {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.combat-box {
+    flex: 1;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.box-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+}
+
+.box-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+.skills-box {
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    min-height: 300px;
+}

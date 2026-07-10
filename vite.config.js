@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         // Homepage
         main: resolve(__dirname, 'index.html'),
+        characterBuilder: resolve(__dirname, 'character-builder.html'),
 
         // Class pages
         barbarian: resolve(__dirname, 'rules/classes/barbarian.html'),
