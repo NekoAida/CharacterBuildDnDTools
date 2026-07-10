@@ -10,8 +10,126 @@
 
 <body class="app-container">
 
+    <!-- ================= Builder Start Screen ================= -->
+    <div id="builder-start" class="start-screen active">
+        <div class="start-header">
+            <h1 class="start-title">Choose Creation Method</h1>
+            <p class="start-subtitle">How would you like to create your character?</p>
+        </div>
+        <div class="start-cards">
+            <div class="start-card" onclick="startStandard()">
+                <div class="card-icon">🛠️</div>
+                <h2>Standard</h2>
+                <p>Create a character step-by-step. Choose your race, class, abilities, and equipment manually.</p>
+            </div>
+            <div class="start-card quick-build" onclick="openQuickBuildDialog()">
+                <div class="card-icon">⚡</div>
+                <h2>Quick Build</h2>
+                <p>Pick a Race and Class. We'll automatically assign your stats, skills, and starting equipment.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= Quick Build Screen ================= -->
+    <div id="quick-build-screen" class="qb-screen" style="display: none;">
+        <div class="qb-header-top">
+            <button class="btn-back" onclick="backToStart()">&larr; BACK</button>
+            <div style="flex-grow: 1; text-align: center;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/1c/D%26D_Beyond_logo.svg" alt="Beyond" style="height: 24px; opacity: 0.8; filter: invert(1);">
+            </div>
+            <button class="btn-finish" onclick="executeQuickBuild()">FINISH & VIEW SHEET &rarr;</button>
+        </div>
+        
+        <div class="qb-content">
+            <div class="qb-left">
+                <div class="qb-title-area">
+                    <div class="qb-supertitle">READY, SET,</div>
+                    <h1 class="qb-title">Start your story...</h1>
+                    <p class="qb-subtitle">Your character is a combination of a class, a background, and a species.</p>
+                </div>
+
+                <div class="qb-cards-grid">
+                    <!-- Class Card -->
+                    <div class="qb-card" id="qb-card-class">
+                        <div class="qb-card-bg-overlay"></div>
+                        <div class="qb-card-content">
+                            <div class="qb-card-label">CHOOSE</div>
+                            <h2 class="qb-card-title">Class</h2>
+                            <p class="qb-card-desc">What are your vocations, special talents, and favored tactics?</p>
+                        </div>
+                        <div class="qb-card-actions">
+                            <button class="qb-btn-icon" onclick="randomizeSelect('qb-select-class')">🎲</button>
+                            <div class="qb-select-wrapper">
+                                <select id="qb-select-class" class="qb-select-overlay" onchange="updateQbCard('class')">
+                                    <option value="">SEE OPTIONS</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Species Card -->
+                    <div class="qb-card" id="qb-card-species">
+                        <div class="qb-card-bg-overlay"></div>
+                        <div class="qb-card-content">
+                            <div class="qb-card-label">CHOOSE</div>
+                            <h2 class="qb-card-title">Species</h2>
+                            <p class="qb-card-desc">Who are your ancestors? What languages do they speak?</p>
+                        </div>
+                        <div class="qb-card-actions">
+                            <button class="qb-btn-icon" onclick="randomizeSelect('qb-select-race')">🎲</button>
+                            <div class="qb-select-wrapper">
+                                <select id="qb-select-race" class="qb-select-overlay" onchange="updateQbCard('species')">
+                                    <option value="">SEE OPTIONS</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Background Card -->
+                    <div class="qb-card qb-card-wide" id="qb-card-bg">
+                        <div class="qb-card-bg-overlay"></div>
+                        <div class="qb-card-content">
+                            <div class="qb-card-label">CHOOSE</div>
+                            <h2 class="qb-card-title">Background</h2>
+                            <p class="qb-card-desc">How did you spend the years leading up to a life of adventure?</p>
+                        </div>
+                        <div class="qb-card-actions">
+                            <button class="qb-btn-icon" onclick="randomizeSelect('qb-select-bg')">🎲</button>
+                            <div class="qb-select-wrapper">
+                                <select id="qb-select-bg" class="qb-select-overlay" onchange="updateQbCard('bg')">
+                                    <option value="">SEE OPTIONS</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="qb-extended-options">
+                    <button class="qb-btn-extended" disabled>EXTENDED OPTIONS <span>&#9662;</span></button>
+                </div>
+            </div>
+
+            <div class="qb-right">
+                <div class="qb-portrait-arch">
+                    <div class="qb-portrait-inner"></div>
+                    <button class="qb-btn-portrait">📸 CHOOSE PORTRAIT</button>
+                </div>
+                <input type="text" id="qb-char-name" class="qb-name-input" placeholder="Choose a Name">
+                <div class="qb-suggested-names">
+                    <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.5rem;">Suggested names</div>
+                    <div class="qb-name-tags">
+                        <button class="qb-btn-icon" style="padding: 0.4rem;">🎲</button>
+                        <span class="qb-name-tag" onclick="document.getElementById('qb-char-name').value='Gaddessiane'">Gaddessiane</span>
+                        <span class="qb-name-tag" onclick="document.getElementById('qb-char-name').value='Dromp'">Dromp</span>
+                        <span class="qb-name-tag" onclick="document.getElementById('qb-char-name').value='Taweret'">Taweret</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Main Content Area -->
-    <main class="main-content">
+    <main id="builder-main" class="main-content" style="display: none;">
 
         <!-- ================= Tab 1: DETAILS ================= -->
         <div id="tab-details" class="tab-pane active">
@@ -192,7 +310,7 @@
     </main>
 
     <!-- Sidebar Navigation -->
-    <nav class="sidebar">
+    <nav id="builder-sidebar" class="sidebar" style="display: none;">
         <!-- Using Emojis as icons for simplicity, but SVGs can be used -->
         <button class="sidebar-btn active" onclick="switchTab('details', this)" title="Details">👤</button>
         <button class="sidebar-btn" onclick="switchTab('inventory', this)" title="Inventory">🎒</button>

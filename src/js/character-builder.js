@@ -90,6 +90,23 @@ const populateDropdowns = () => {
     bgSel.addEventListener('change', handleStateChanges);
     raceSel.addEventListener('change', handleStateChanges);
     levelSel.addEventListener('change', handleStateChanges);
+
+    // Populate Quick Build dropdowns
+    const qbRaceSel = document.getElementById("qb-select-race");
+    if (qbRaceSel) {
+        qbRaceSel.innerHTML = '<option value="">SEE OPTIONS</option>';
+        for (const key in data.races) qbRaceSel.innerHTML += `<option value="${key}">${data.races[key].name}</option>`;
+    }
+    const qbClassSel = document.getElementById("qb-select-class");
+    if (qbClassSel) {
+        qbClassSel.innerHTML = '<option value="">SEE OPTIONS</option>';
+        for (const key in data.classes) qbClassSel.innerHTML += `<option value="${key}">${data.classes[key].name}</option>`;
+    }
+    const qbBgSel = document.getElementById("qb-select-bg");
+    if (qbBgSel) {
+        qbBgSel.innerHTML = '<option value="">SEE OPTIONS</option>';
+        for (const key in data.backgrounds) qbBgSel.innerHTML += `<option value="${key}">${data.backgrounds[key].name}</option>`;
+    }
 };
 
 const updateSubclassVisibility = () => {
@@ -541,3 +558,152 @@ document.addEventListener("DOMContentLoaded", () => {
     characterData.pointsSpent = calculateTotalPointsSpent();
     updateUI();
 });
+
+// =========================================================
+// Start Screen & Quick Build Logic
+// =========================================================
+
+window.startStandard = () => {
+    document.getElementById("builder-start").classList.remove("active");
+    setTimeout(() => {
+        document.getElementById("builder-start").style.display = "none";
+        document.getElementById("builder-main").style.display = "block";
+        document.getElementById("builder-sidebar").style.display = "flex";
+    }, 300); // Wait for fade out
+};
+
+window.openQuickBuildDialog = () => {
+    document.getElementById("builder-start").classList.remove("active");
+    setTimeout(() => {
+        document.getElementById("builder-start").style.display = "none";
+        const qbScreen = document.getElementById("quick-build-screen");
+        qbScreen.style.display = "flex";
+        
+        // Use requestAnimationFrame to ensure display block is applied before adding active
+        requestAnimationFrame(() => {
+            qbScreen.classList.add("active");
+        });
+    }, 300);
+};
+
+window.backToStart = () => {
+    document.getElementById("quick-build-screen").classList.remove("active");
+    setTimeout(() => {
+        document.getElementById("quick-build-screen").style.display = "none";
+        const startScreen = document.getElementById("builder-start");
+        startScreen.style.display = "flex";
+        
+        requestAnimationFrame(() => {
+            startScreen.classList.add("active");
+        });
+    }, 300);
+};
+
+window.updateQbCard = (type) => {
+    let selectId = '';
+    let cardId = '';
+    
+    if (type === 'class') { selectId = 'qb-select-class'; cardId = 'qb-card-class'; }
+    if (type === 'species') { selectId = 'qb-select-race'; cardId = 'qb-card-species'; }
+    if (type === 'bg') { selectId = 'qb-select-bg'; cardId = 'qb-card-bg'; }
+    
+    const val = document.getElementById(selectId).value;
+    const card = document.getElementById(cardId);
+    
+    if (val) {
+        card.style.borderColor = "var(--accent-gold)";
+        card.querySelector('.qb-card-bg-overlay').style.background = "linear-gradient(to top, rgba(37,38,43,1) 0%, rgba(212,175,55,0.1) 100%)";
+    } else {
+        card.style.borderColor = "transparent";
+        card.querySelector('.qb-card-bg-overlay').style.background = "linear-gradient(to top, rgba(37,38,43,1) 0%, rgba(37,38,43,0.3) 100%)";
+    }
+};
+
+window.randomizeSelect = (selectId) => {
+    const sel = document.getElementById(selectId);
+    const options = sel.options;
+    // skip the first option which is empty
+    if (options.length > 1) {
+        const randomIdx = Math.floor(Math.random() * (options.length - 1)) + 1;
+        sel.selectedIndex = randomIdx;
+        // trigger onchange
+        const event = new Event('change');
+        sel.dispatchEvent(event);
+    }
+};
+
+window.executeQuickBuild = async () => {
+    const race = document.getElementById("qb-select-race").value;
+    const cls = document.getElementById("qb-select-class").value;
+    const bg = document.getElementById("qb-select-bg").value;
+    const charName = document.getElementById("qb-char-name").value || "Nameless Adventurer";
+    
+    if (!race || !cls || !bg) {
+        alert("Please select a Class, Species, and Background to proceed.");
+        return;
+    }
+
+    document.getElementById("char-name").value = charName;
+
+    // Standard array: 15, 14, 13, 12, 10, 8
+    const standardArray = [15, 14, 13, 12, 10, 8];
+    // Map of optimal primary stats by class
+    const optimalStats = {
+        "barbarian": ["str", "con", "dex", "wis", "cha", "int"],
+        "bard": ["cha", "dex", "con", "wis", "int", "str"],
+        "cleric": ["wis", "con", "str", "dex", "cha", "int"],
+        "druid": ["wis", "con", "dex", "int", "cha", "str"],
+        "fighter": ["str", "con", "dex", "wis", "int", "cha"],
+        "monk": ["dex", "wis", "con", "str", "int", "cha"],
+        "paladin": ["str", "cha", "con", "wis", "dex", "int"],
+        "ranger": ["dex", "wis", "con", "str", "int", "cha"],
+        "rogue": ["dex", "int", "con", "wis", "cha", "str"],
+        "sorcerer": ["cha", "con", "dex", "wis", "int", "str"],
+        "warlock": ["cha", "con", "dex", "wis", "int", "str"],
+        "wizard": ["int", "con", "dex", "wis", "cha", "str"]
+    };
+
+    const statPriority = optimalStats[cls] || ["str", "dex", "con", "int", "wis", "cha"];
+    
+    // Assign standard array based on priority
+    for (let i = 0; i < standardArray.length; i++) {
+        const statName = statPriority[i];
+        characterData.baseStats[statName] = standardArray[i];
+        characterData.stats[statName] = standardArray[i];
+    }
+    
+    // Auto-select Class and Race in the main dropdowns
+    document.getElementById("char-race").value = race;
+    document.getElementById("char-class").value = cls;
+    document.getElementById("char-background").value = bg;
+    
+    // Re-run handleStateChanges logic directly to bypass modals where possible
+    characterData.prev.class = cls;
+    characterData.prev.race = race;
+    characterData.prev.bg = bg;
+    characterData.level = 1;
+    document.getElementById("char-level").value = 1;
+
+    // Auto select equipment (Option A)
+    characterData.selections.classEquip = "A";
+    characterData.selections.bgEquip = "A";
+
+    // Auto select skills
+    const classData = window.dndData.classes[cls];
+    if (classData && classData.skillChoices) {
+        const amount = classData.skillChoices.amount || 2;
+        const options = classData.skillChoices.options || [];
+        characterData.selections.skillChoices = options.slice(0, amount);
+    }
+
+    // Refresh UI
+    characterData.pointsSpent = maxPoints; // Effectively lock point buy
+    updateSubclassVisibility();
+    updateUI();
+
+    // Switch to details tab and hide quick build screen
+    document.getElementById("quick-build-screen").classList.remove("active");
+    document.getElementById("quick-build-screen").style.display = "none";
+    document.getElementById("builder-main").style.display = "block";
+    document.getElementById("builder-sidebar").style.display = "flex";
+};
