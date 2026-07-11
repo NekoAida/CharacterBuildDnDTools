@@ -12,6 +12,7 @@ export default defineConfig({
         // Homepage
         main: resolve(__dirname, 'index.html'),
         characterBuilder: resolve(__dirname, 'character-builder.html'),
+        quickBuild: resolve(__dirname, 'quick-build.html'),
 
         // Class pages
         barbarian: resolve(__dirname, 'rules/classes/classes/barbarian.html'),
