@@ -1,92 +1,14 @@
 <!DOCTYPE html>
-<html lang="th">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>D&D Character Builder - Home</title>
-  <link rel="stylesheet" href="/src/css/style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
-</head>
-
-<body class="app-container">
-  <div class="index-layout">
-    <aside class="compendium-sidebar">
-      <div style="padding: 1rem; color: #999; font-size: 0.8rem; text-transform: uppercase;">Compendium</div>
-      <a href="rules/classes/index.html"><span class="icon">⚔️</span> Classes</a>
-      <a href="rules/backgrounds/index.html"><span class="icon">📖</span> Backgrounds</a>
-      <a href="rules/species/index.html"><span class="icon">👤</span> Species</a>
-      <a href="rules/feats/index.html"><span class="icon">🏅</span> Feats</a>
-      <a href="rules/spells/index.html"><span class="icon">🔮</span> Spells</a>
-      <a href="rules/equipment/index.html"><span class="icon">🛡️</span> Equipment</a>
-      <a href="rules/magic-items/index.html"><span class="icon">💍</span> Magic Items</a>
-    </aside>
-    <div class="home-container">
-      <header class="home-hero">
-        <h1>D&D Character Builder</h1>
-        <p>สร้างและจัดการตัวละครของคุณอย่างง่ายดาย (Create & Manage Your Character)</p>
-        <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
-          <a href="quick-build.html" class="btn-primary" style="background: #d4af37; color: #000;">⚡ Quick Build</a>
-          <a href="character-builder.html" class="btn-primary"
-            style="background: transparent; border: 2px solid #d4af37; color: #d4af37;">🛠️ Advanced Builder</a>
-        </div>
-      </header>
-
-      <section class="classes-section">
-        <h2>เลือกดูข้อมูลคลาส (Classes)</h2>
-        <div class="class-grid">
-          <a href="rules/classes/classes/barbarian.html" class="class-card">
-            <div class="class-icon">🪓</div>
-            <h3>Barbarian</h3>
-          </a>
-          <a href="rules/classes/classes/bard.html" class="class-card">
-            <div class="class-icon">🎸</div>
-            <h3>Bard</h3>
-          </a>
-          <a href="rules/classes/classes/cleric.html" class="class-card">
-            <div class="class-icon">✨</div>
-            <h3>Cleric</h3>
-          </a>
-          <a href="rules/classes/classes/druid.html" class="class-card">
-            <div class="class-icon">🌿</div>
-            <h3>Druid</h3>
-          </a>
-          <a href="rules/classes/classes/fighter.html" class="class-card">
-            <div class="class-icon">⚔️</div>
-            <h3>Fighter</h3>
-          </a>
-          <a href="rules/classes/classes/monk.html" class="class-card">
-            <div class="class-icon">👊</div>
-            <h3>Monk</h3>
-          </a>
-          <a href="rules/classes/classes/paladin.html" class="class-card">
-            <div class="class-icon">🛡️</div>
-            <h3>Paladin</h3>
-          </a>
-          <a href="rules/classes/classes/ranger.html" class="class-card">
-            <div class="class-icon">🏹</div>
-            <h3>Ranger</h3>
-          </a>
-          <a href="rules/classes/classes/rogue.html" class="class-card">
-            <div class="class-icon">🗡️</div>
-            <h3>Rogue</h3>
-          </a>
-          <a href="rules/classes/classes/sorcerer.html" class="class-card">
-            <div class="class-icon">🔥</div>
-            <h3>Sorcerer</h3>
-          </a>
-          <a href="rules/classes/classes/warlock.html" class="class-card">
-            <div class="class-icon">👁️</div>
-            <h3>Warlock</h3>
-          </a>
-          <a href="rules/classes/classes/wizard.html" class="class-card">
-            <div class="class-icon">📖</div>
-            <h3>Wizard</h3>
-          </a>
-        </div>
-      </section>
-    </div>
-  </div>
-</body>
-
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>D&D Character Build Tools (2024)</title>
+    <meta name="description" content="Modern D&D 5e/2024 Character Builder, Point Buy Calculator, and Quick Build Tools." />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

@@ -1,0 +1,72 @@
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-medium);
+  border-left: 4px solid var(--gold-primary);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.5rem;
+  margin-bottom: 1.5rem;
+  transition: all var(--transition-fast);
+}
+
+.exactBudget {
+  border-left-color: var(--accent-green);
+  background: rgba(34, 197, 94, 0.05);
+}
+
+.overBudget {
+  border-left-color: var(--accent-red);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+
+.desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.pointsBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--bg-darkest);
+  border: 1px solid var(--border-medium);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-sm);
+}
+
+.badgeLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.badgeValue {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--gold-primary);
+  line-height: 1;
+}
+
+.exactBudget .badgeValue {
+  color: var(--accent-green);
+}
+
+.overBudget .badgeValue {
+  color: var(--accent-red);
+}

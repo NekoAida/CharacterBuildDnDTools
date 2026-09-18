@@ -1,0 +1,70 @@
+.builderContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.tabNav {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-medium);
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.tabBtn {
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: none;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.tabBtn:hover {
+  color: var(--text-main);
+  background: var(--bg-panel);
+}
+
+.activeTab {
+  color: var(--gold-primary);
+  background: var(--bg-panel);
+  border-color: var(--border-medium);
+  border-bottom-color: var(--bg-panel);
+  margin-bottom: -1px;
+}
+
+.tabContent {
+  width: 100%;
+}
+
+.detailsPane {
+  display: flex;
+  flex-direction: column;
+}
+
+.skillsAndSavesRow {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .skillsAndSavesRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.colSaves {
+  display: flex;
+  flex-direction: column;
+}
+
+.colSkills {
+  display: flex;
+  flex-direction: column;
+}

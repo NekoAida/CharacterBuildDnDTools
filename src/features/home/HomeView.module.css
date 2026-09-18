@@ -1,0 +1,116 @@
+.hero {
+  text-align: center;
+  padding: 3.5rem 1.5rem 4rem 1.5rem;
+  background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.12) 0%, rgba(16, 18, 23, 0) 70%);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 3.5rem;
+}
+
+.heroBadge {
+  margin-bottom: 1.25rem;
+}
+
+.heroTitle {
+  font-family: var(--font-title);
+  font-size: 3rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.heroSubtitle {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  max-width: 680px;
+  margin: 0 auto 2.25rem auto;
+  line-height: 1.6;
+}
+
+.heroActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.compendiumSection {
+  margin-top: 1.5rem;
+}
+
+.sectionHeader {
+  margin-bottom: 1.75rem;
+}
+
+.sectionTitle {
+  font-family: var(--font-title);
+  font-size: 1.75rem;
+  color: var(--gold-primary);
+  margin-bottom: 0.35rem;
+}
+
+.sectionDesc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.classGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.classCard {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.classCard:hover:not(.cardDisabled) {
+  background: var(--bg-panel-hover);
+  border-color: var(--border-gold);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold);
+}
+
+.cardDisabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.classIcon {
+  font-size: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.classInfo {
+  flex: 1;
+}
+
+.classNameRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.className {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.classDesc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
